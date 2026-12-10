@@ -34,21 +34,14 @@ public class PearfectionModelProvider extends FabricModelProvider {
     public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
         registerLantern(blockStateModelGenerator, PearBlocks.LAMPEAR);
         registerLantern(blockStateModelGenerator, PearBlocks.COPPER_LAMPEAR);
-
-        blockStateModelGenerator.registerLog(PearBlocks.CALLERY_STEM).stem(PearBlocks.CALLERY_STEM).wood(PearBlocks.CALLERY_WOOD);
-        blockStateModelGenerator.registerLog(PearBlocks.STRIPPED_CALLERY_STEM).stem(PearBlocks.STRIPPED_CALLERY_STEM).wood(PearBlocks.STRIPPED_CALLERY_WOOD);
-        makeStuff(blockStateModelGenerator, PearBlocks.CALLERY_PLANKS, PearBlocks.CALLERY_STAIRS, PearBlocks.CALLERY_SLAB, PearBlocks.CALLERY_FENCE, PearBlocks.CALLERY_FENCE_GATE, PearBlocks.CALLERY_BUTTON, PearBlocks.CALLERY_PRESSURE_PLATE);
-        blockStateModelGenerator.registerDoor(PearBlocks.CALLERY_DOOR);
-        blockStateModelGenerator.registerTrapdoor(PearBlocks.CALLERY_TRAPDOOR);
-        blockStateModelGenerator.registerSimpleCubeAll(PearBlocks.CALLERY_LEAVES);
         blockStateModelGenerator.registerSimpleCubeAll(PearBlocks.FLOWERING_CALLERY_LEAVES);
-        blockStateModelGenerator.registerHangingSign(PearBlocks.STRIPPED_CALLERY_STEM, PearBlocks.CALLERY_HANGING_SIGN, PearBlocks.CALLERY_WALL_HANGING_SIGN);
-        makeParticles(blockStateModelGenerator, PearBlocks.CALLERY_PLANKS, PearBlocks.CALLERY_SIGN, PearBlocks.CALLERY_WALL_SIGN);
         blockStateModelGenerator.registerDoubleBlock(PearBlocks.CALLERY_VINE, BlockStateModelGenerator.TintType.NOT_TINTED);
         blockStateModelGenerator.registerFlowerPotPlant(PearBlocks.CALLERY_SPROUT, PearBlocks.POTTED_CALLERY_SPROUT, BlockStateModelGenerator.TintType.NOT_TINTED);
         blockStateModelGenerator.registerFlowerPotPlant(PearBlocks.CALLERY_TWIG, PearBlocks.POTTED_CALLERY_TWIG, BlockStateModelGenerator.TintType.NOT_TINTED);
 
-        registerPearBlock(blockStateModelGenerator, PearBlocks.LAMPEAR_BASE_BLOCK);
+        PearBlocks.CALLERY.generateModels(blockStateModelGenerator);
+
+        registerPearBlock(blockStateModelGenerator, PearBlocks.LAMPEAR_FLESH);
 
     }
 
@@ -64,9 +57,10 @@ public class PearfectionModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerator itemModelGenerator) {
-        itemModelGenerator.register(PearItems.CALLERY_BOAT, Models.GENERATED);
-        itemModelGenerator.register(PearItems.CALLERY_CHEST_BOAT, Models.GENERATED);
-        itemModelGenerator.register(PearItems.CALLERY_SIGN, Models.GENERATED);
+        itemModelGenerator.register(PearBlocks.CALLERY.getBoatItem(), Models.GENERATED);
+        itemModelGenerator.register(PearBlocks.CALLERY.getChestBoatItem(), Models.GENERATED);
+        itemModelGenerator.register(PearBlocks.CALLERY.getSignItem(), Models.GENERATED);
+        itemModelGenerator.register(PearBlocks.CALLERY.getHangingSignItem(), Models.GENERATED);
         itemModelGenerator.register(PearItems.PEAR_TART, Models.GENERATED);
 
     }

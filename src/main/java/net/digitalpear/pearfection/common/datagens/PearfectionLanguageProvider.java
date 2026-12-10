@@ -23,7 +23,7 @@ public class PearfectionLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(PearBlocks.LAMPEAR, "Lampear");
         translationBuilder.add(PearBlocks.COPPER_LAMPEAR, "Copper Lampear");
 
-        translationBuilder.add(PearBlocks.LAMPEAR_BASE_BLOCK, "Lampear Base Block");
+        translationBuilder.add(PearBlocks.LAMPEAR_FLESH, "Lampear Flesh");
 
         /*
             Plants
@@ -41,38 +41,13 @@ public class PearfectionLanguageProvider extends FabricLanguageProvider {
         /*
             Callery Woodset
          */
-        translationBuilder.add(PearBlocks.CALLERY_STEM, "Callery Stem");
-        translationBuilder.add(PearBlocks.STRIPPED_CALLERY_STEM, "Stripped Callery Stem");
-        translationBuilder.add(PearBlocks.CALLERY_WOOD, "Callery Wood");
-        translationBuilder.add(PearBlocks.STRIPPED_CALLERY_WOOD, "Stripped Callery Wood");
-
-
-        translationBuilder.add(PearBlocks.CALLERY_PLANKS, "Callery Planks");
-        translationBuilder.add(PearBlocks.CALLERY_SLAB, "Callery Slab");
-        translationBuilder.add(PearBlocks.CALLERY_STAIRS, "Callery Stairs");
-
-        translationBuilder.add(PearBlocks.CALLERY_FENCE, "Callery Fence");
-        translationBuilder.add(PearBlocks.CALLERY_FENCE_GATE, "Callery Fence Gate");
-
-        translationBuilder.add(PearBlocks.CALLERY_HANGING_SIGN, "Callery Hanging Sign");
-        translationBuilder.add(PearBlocks.CALLERY_SIGN, "Callery Sign");
-
-        translationBuilder.add(PearBlocks.CALLERY_LEAVES, "Callery Leaves");
+        PearBlocks.CALLERY.generateTranslations(translationBuilder);
         translationBuilder.add(PearBlocks.FLOWERING_CALLERY_LEAVES, "Flowering Callery Leaves");
-
-
-        translationBuilder.add(PearBlocks.CALLERY_BUTTON, "Callery Button");
-        translationBuilder.add(PearBlocks.CALLERY_DOOR, "Callery Door");
-        translationBuilder.add(PearBlocks.CALLERY_TRAPDOOR, "Callery Trapdoor");
-        translationBuilder.add(PearBlocks.CALLERY_PRESSURE_PLATE, "Callery Pressure Plate");
-
-        translationBuilder.add(PearItems.CALLERY_BOAT, "Callery Boat");
-        translationBuilder.add(PearItems.CALLERY_CHEST_BOAT, "Callery Boat with Chest");
 
         /*
             Misc
          */
-        translationBuilder.add("subtitles.block.pear.step", "Footsteps");
+        translationBuilder.add("subtitles.block.lampear_flesh.step", "Footsteps");
 
         translationBuilder.add(PearItems.PEAR_TART, "Pear Tart");
     }

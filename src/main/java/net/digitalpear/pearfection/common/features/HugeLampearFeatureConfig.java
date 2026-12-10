@@ -45,5 +45,4 @@ public class HugeLampearFeatureConfig implements FeatureConfig {
     public HugeLampearFeatureConfig(BlockStateProvider trunkProviders, BlockStateProvider foliageProviders, BlockStateProvider baseBlockProviders, BlockStateProvider fruitProviders, IntProvider height) {
         this(trunkProviders, foliageProviders, baseBlockProviders, fruitProviders, height, ConstantFloatProvider.create(1.4f), ConstantFloatProvider.create(0.2f));
     }
-
 }

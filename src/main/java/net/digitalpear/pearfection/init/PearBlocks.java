@@ -46,7 +46,6 @@ public class PearBlocks {
         return createLampear(name, block, foodComponent, Rarity.COMMON);
     }
 
-
     public static final Block CALLERY_VINE = createBlockWithItem("callery_vine", new CalleryVineBlock(AbstractBlock.Settings.copy(Blocks.OAK_SAPLING).sounds(BlockSoundGroup.CHERRY_SAPLING).offset(AbstractBlock.OffsetType.XZ).mapColor(MapColor.EMERALD_GREEN)));
 
     public static final Block CALLERY_SPROUT = createBlockWithItem("callery_sprout", new CallerySrpoutBlock(AbstractBlock.Settings.copy(Blocks.OAK_SAPLING).sounds(BlockSoundGroup.CHERRY_SAPLING).offset(AbstractBlock.OffsetType.XZ).mapColor(MapColor.EMERALD_GREEN)));
@@ -64,43 +63,18 @@ public class PearBlocks {
                     .sounds(PearSoundEvents.BLOCK_SOUND_PEAR)), PearFoodComponents.COPPER_LAMPEAR, Rarity.RARE);
 
 
-    public static final Block LAMPEAR_BASE_BLOCK = createBlockWithItem("lampear_base_block", new PearBaseBlock(AbstractBlock.Settings.create()
+    public static final Block LAMPEAR_FLESH = createBlockWithItem("lampear_flesh", new PearBaseBlock(AbstractBlock.Settings.create()
             .mapColor(state -> state.get(MushroomBlock.UP) ? calleryColor : MapColor.WHITE)
             .sounds(PearSoundEvents.BLOCK_SOUND_PEAR)
             .strength(0.75f).luminance(state -> 12)));
 
 
-    public static final Woodset CALLERY = new Woodset("callery", calleryColor, callerySideColor, CALLERY_WOOD_TYPE);
+    public static final Woodset CALLERY = new Woodset(Pearfection.id("callery"), calleryColor, callerySideColor, new Woodset.Settings.Builder().logName("stem").leaveSoundGroup(Blocks.AZALEA_LEAVES.getDefaultState().getSoundGroup()));
 
-    public static final Block CALLERY_STEM = CALLERY.createLog(true, false, false);
-    public static final Block STRIPPED_CALLERY_STEM = CALLERY.createLog(true, true, false);
+    public static final Block FLOWERING_CALLERY_LEAVES = createBlockWithItem("flowering_callery_leaves", new CalleryLeavesBlock(true, AbstractBlock.Settings.copy(CALLERY.getLeaves()).mapColor(MapColor.PALE_GREEN)));
 
-    public static final Block CALLERY_LEAVES = CALLERY.createLeaves();
-    public static final Block FLOWERING_CALLERY_LEAVES = CALLERY.createFloweringLeaves(MapColor.PALE_GREEN);
-
-    public static final Block CALLERY_WOOD = CALLERY.createLog(false, false, true);
-    public static final Block STRIPPED_CALLERY_WOOD = CALLERY.createLog(false, true, true);
-
-    public static final Block CALLERY_PLANKS = CALLERY.createPlanks();
-    public static final Block CALLERY_STAIRS = CALLERY.createStairs();
-    public static final Block CALLERY_SLAB = CALLERY.createSlab();
-
-    public static final Block CALLERY_BUTTON = CALLERY.createButton();
-    public static final Block CALLERY_PRESSURE_PLATE = CALLERY.createPressurePlate();
-
-    public static final Block CALLERY_FENCE = CALLERY.createFence();
-    public static final Block CALLERY_FENCE_GATE = CALLERY.createFenceGate();
-
-    public static final Block CALLERY_DOOR = CALLERY.createDoor();
-    public static final Block CALLERY_TRAPDOOR = CALLERY.createTrapDoor();
-
-    public static final Block CALLERY_SIGN = CALLERY.createSign();
-    public static final Block CALLERY_WALL_SIGN = CALLERY.createWallSign(CALLERY_SIGN);
-
-    public static final Block CALLERY_HANGING_SIGN = CALLERY.createHangingSign();
-    public static final Block CALLERY_WALL_HANGING_SIGN = CALLERY.createWallHangingSign(CALLERY_HANGING_SIGN);
 
     public static void init() {
-        Registries.BLOCK.addAlias(Pearfection.id("lampear_block"), Pearfection.id("lampear_base_block"));
+        Registries.BLOCK.addAlias(Pearfection.id("lampear_base_block"), Pearfection.id("lampear_flesh"));
     }
 }

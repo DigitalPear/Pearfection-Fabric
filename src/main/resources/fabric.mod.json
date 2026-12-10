@@ -28,10 +28,9 @@
       "net.digitalpear.pearfection.Pearfection"
     ]
   },
-          "mixins": [
-        "pearfection.mixins.json"
-      ],
-    
+  "mixins": [
+    "pearfection.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.14.12",
     "fabric": "*",

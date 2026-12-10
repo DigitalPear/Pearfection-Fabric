@@ -50,7 +50,7 @@ public class CalleryLeavesBlock extends LeavesBlock implements Fertilizable {
     }
 
     public static OptionalInt getOptionalDistanceFromLog(BlockState state) {
-        if (state.isIn(BlockTags.LOGS) || state.isOf(PearBlocks.LAMPEAR_BASE_BLOCK)) {
+        if (state.isIn(BlockTags.LOGS) || state.isOf(PearBlocks.LAMPEAR_FLESH)) {
             return OptionalInt.of(0);
         } else {
             return state.contains(DISTANCE) ? OptionalInt.of(state.get(DISTANCE)) : OptionalInt.empty();

@@ -4,7 +4,6 @@ import net.digitalpear.pearfection.Pearfection;
 import net.digitalpear.pearfection.common.blocks.LampearBlock;
 import net.digitalpear.pearfection.common.features.HugeLampearFeatureConfig;
 import net.digitalpear.pearfection.common.features.PearFeatures;
-import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.minecraft.block.BlockState;
 import net.minecraft.registry.*;
 import net.minecraft.util.collection.DataPool;
@@ -32,16 +31,16 @@ public class PearConfiguredFeatures {
     public static HugeLampearFeatureConfig createDefaultConfig(IntProvider heightProvider){
 
         DataPool.Builder<BlockState> LEAVES = new DataPool.Builder<BlockState>()
-                .add(PearBlocks.CALLERY_LEAVES.getDefaultState(), 2)
+                .add(PearBlocks.CALLERY.getLeaves().getDefaultState(), 2)
                 .add(PearBlocks.FLOWERING_CALLERY_LEAVES.getDefaultState(), 1);
         DataPool.Builder<BlockState> FRUITS = new DataPool.Builder<BlockState>()
                 .add(PearBlocks.LAMPEAR.getDefaultState().with(LampearBlock.HANGING, true), 200)
                 .add(PearBlocks.COPPER_LAMPEAR.getDefaultState().with(LampearBlock.HANGING, true), 1);
 
         return new HugeLampearFeatureConfig(
-                SimpleBlockStateProvider.of(PearBlocks.CALLERY_STEM),
+                SimpleBlockStateProvider.of(PearBlocks.CALLERY.getLog()),
                 new WeightedBlockStateProvider(LEAVES),
-                SimpleBlockStateProvider.of(PearBlocks.LAMPEAR_BASE_BLOCK),
+                SimpleBlockStateProvider.of(PearBlocks.LAMPEAR_FLESH),
                 new WeightedBlockStateProvider(FRUITS),
                 heightProvider
         );
