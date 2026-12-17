@@ -34,6 +34,7 @@ public class PearfectionBlockTagProvider extends FabricTagsProvider.BlockTagsPro
          */
         tag(BlockTags.MINEABLE_WITH_HOE).add(PearBlockItemIds.LAMPEAR.block(), PearBlockItemIds.COPPER_LAMPEAR.block(), PearBlockItemIds.LAMPEAR_FLESH.block());
 
+        tag(BlockTags.LOGS).addTag(PearBlockItemTags.CALLERY_STEMS.block());
         tag(BlockTags.PLANKS).add(PearBlockItemIds.CALLERY_PLANKS.block());
         tag(BlockTags.WOODEN_STAIRS).add(PearBlockItemIds.CALLERY_PLANKS.block());
         tag(BlockTags.WOODEN_SLABS).add(PearBlockItemIds.CALLERY_PLANKS.block());
@@ -85,6 +86,7 @@ public class PearfectionBlockTagProvider extends FabricTagsProvider.BlockTagsPro
 
         tag(PearBlockTags.ENORMOUS_PEAR_GROWABLE_ON)
                 .add(BlockItemIds.MOSS_BLOCK.block())
+                .add(BlockItemIds.PALE_MOSS_BLOCK.block())
                 .addOptional(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("biomesoplenty", "glowing_moss_block")));
 
     }

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:weighted",
+  "entries": [
+    {
+      "data": {
+        "id": "pearfection:lampear",
+        "properties": {
+          "hanging": "true",
+          "waterlogged": "false"
+        }
+      },
+      "weight": 100
+    },
+    {
+      "data": {
+        "id": "pearfection:copper_lampear",
+        "properties": {
+          "hanging": "true",
+          "waterlogged": "false"
+        }
+      },
+      "weight": 1
+    }
+  ]
+}

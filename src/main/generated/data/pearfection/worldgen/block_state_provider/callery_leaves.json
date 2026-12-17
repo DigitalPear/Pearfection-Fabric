@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:weighted",
+  "entries": [
+    {
+      "data": "pearfection:callery_leaves",
+      "weight": 7
+    },
+    {
+      "data": "pearfection:flowering_callery_leaves",
+      "weight": 1
+    }
+  ]
+}

@@ -1,2 +1,6 @@
 // 26.4	-999999999-01-01T00:00:00	Pearfection/Dynamic Registries
 59aebb1b7fe5367223776f51628fb625182d0c6d data/pearfection/block_sound_set/lampear_flesh.json
+cfd7681703fb710d366d1d82092a26f1251c1dab data/pearfection/worldgen/block_state_provider/callery_leaves.json
+0481f48a86653548fb83bf2afb4a084e9794411d data/pearfection/worldgen/block_state_provider/lampear_fruit.json
+43b64c4717e8b40f287ed001e7c70a1babe39432 data/pearfection/worldgen/feature/enormous_lampear.json
+3db088c892b41fb1be41ae9764a31a52965f5ecf data/pearfection/worldgen/feature/huge_lampear.json

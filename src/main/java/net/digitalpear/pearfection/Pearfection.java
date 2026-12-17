@@ -22,6 +22,7 @@ public class Pearfection implements ModInitializer {
         PearItems.init();
         PearEntityTypes.init();
         PearSoundEvents.init();
+        PearFeatureTypes.init();
         PearFeatures.init();
         PearData.init();
         PearBlockFamilies.init();

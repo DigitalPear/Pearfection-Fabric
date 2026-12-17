@@ -39,8 +39,9 @@ public class PearfectionModelProvider extends FabricModelProvider {
 
         blockModelGenerators.createTrivialCube(PearBlocks.CALLERY_LEAVES);
         blockModelGenerators.createTrivialCube(PearBlocks.FLOWERING_CALLERY_LEAVES);
-        blockModelGenerators.createPlant(PearBlocks.CALLERY_TWIG, PearBlocks.POTTED_CALLERY_TWIG, PlantType.NOT_TINTED);
-        blockModelGenerators.createPlant(PearBlocks.CALLERY_SPROUT, PearBlocks.POTTED_CALLERY_SPROUT, PlantType.NOT_TINTED);
+        blockModelGenerators.createPlantWithDefaultItem(PearBlocks.CALLERY_TWIG, PearBlocks.POTTED_CALLERY_TWIG, PlantType.NOT_TINTED);
+        blockModelGenerators.createPlantWithDefaultItem(PearBlocks.CALLERY_SPROUT, PearBlocks.POTTED_CALLERY_SPROUT, PlantType.NOT_TINTED);
+        blockModelGenerators.createDoublePlantWithDefaultItem(PearBlocks.CALLERY_VINE, PlantType.NOT_TINTED);
 
         createLampearFlesh(blockModelGenerators, PearBlocks.LAMPEAR_FLESH);
     }
@@ -58,8 +59,8 @@ public class PearfectionModelProvider extends FabricModelProvider {
         USE BASE MODELS TO GENERATE MODELS
      */
     public final void registerLantern(BlockModelGenerators blockStateModelGenerator, Block lantern){
-        MultiVariant hanging = BlockModelGenerators.plainVariant(PearTexturedModels.LAMPEAR.createWithSuffix(lantern, "_hanging", blockStateModelGenerator.modelOutput));
-        MultiVariant ground = BlockModelGenerators.plainVariant(PearTexturedModels.LAMPEAR_HANGING.create(lantern, blockStateModelGenerator.modelOutput));
+        MultiVariant hanging = BlockModelGenerators.plainVariant(PearTexturedModels.LAMPEAR_HANGING.createWithSuffix(lantern, "_hanging", blockStateModelGenerator.modelOutput));
+        MultiVariant ground = BlockModelGenerators.plainVariant(PearTexturedModels.LAMPEAR.create(lantern, blockStateModelGenerator.modelOutput));
         blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.dispatch(lantern).with(createBooleanModelDispatch(BlockStateProperties.HANGING, hanging, ground)));
     }
 

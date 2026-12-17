@@ -28,6 +28,7 @@ public class PearfectionItemTagProvider extends FabricTagsProvider.ItemTagsProvi
                 .add(PearBlockItemIds.CALLERY_WOOD.item())
                 .add(PearBlockItemIds.STRIPPED_CALLERY_WOOD.item());
 
+        tag(ItemTags.LOGS).addTag(PearBlockItemTags.CALLERY_STEMS.item());
         tag(ItemTags.PLANKS).add(PearBlockItemIds.CALLERY_PLANKS.item());
         tag(ItemTags.WOODEN_STAIRS).add(PearBlockItemIds.CALLERY_PLANKS.item());
         tag(ItemTags.WOODEN_SLABS).add(PearBlockItemIds.CALLERY_PLANKS.item());

@@ -18,7 +18,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class CallerySrpoutBlock extends VegetationBlock implements BonemealableBlock {
 
-    protected static final VoxelShape SHAPE = Shapes.create(2.0D, 0.0D, 2.0D, 14.0D, 12.0D, 14.0D);
+    protected static final VoxelShape SHAPE = Block.column(12, 0, 12);
 
     public CallerySrpoutBlock(Properties settings) {
         super(settings);
@@ -26,8 +26,7 @@ public class CallerySrpoutBlock extends VegetationBlock implements BonemealableB
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        Vec3 vec3d = state.getOffset(pos);
-        return SHAPE.move(vec3d.x, vec3d.y, vec3d.z);
+        return SHAPE;
     }
 
     @Override
@@ -37,7 +36,7 @@ public class CallerySrpoutBlock extends VegetationBlock implements BonemealableB
 
     @Override
     public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
-        return false;
+        return true;
     }
 
 

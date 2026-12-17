@@ -10,10 +10,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.BonemealSource;
-import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -28,8 +25,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class CalleryVineBlock extends DoublePlantBlock implements BonemealableBlock {
     public ResourceKey<Feature> hugePear;
     public ResourceKey<Feature> enormousPear;
-    protected static final VoxelShape TOP = Shapes.box(1.0D, 0.0D, 1.0D, 15.0D, 12.0D, 15.0D);
-    protected static final VoxelShape BOTTOM = Shapes.box(1.0D, 0.0D, 1.0D, 15.0D, 16.0D, 15.0D);
+
+    protected static final VoxelShape TOP = Block.column(14, 0, 12);
+    protected static final VoxelShape BOTTOM = Block.column(14, 0, 16);
 
     public CalleryVineBlock(ResourceKey<Feature> hugePear, ResourceKey<Feature> enormousPear, BlockBehaviour.Properties settings) {
         super(settings);
@@ -50,8 +48,7 @@ public class CalleryVineBlock extends DoublePlantBlock implements BonemealableBl
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         VoxelShape SHAPE = state.getValue(HALF) == DoubleBlockHalf.UPPER ? TOP : BOTTOM;
-        Vec3 vec3d = state.getOffset(pos);
-        return SHAPE.move(vec3d.x, vec3d.y, vec3d.z);
+        return SHAPE;
     }
 
     @Override
@@ -70,13 +67,12 @@ public class CalleryVineBlock extends DoublePlantBlock implements BonemealableBl
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
-        return false;
+        return true;
     }
 
     @Override
     public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
-        BlockState dirt = level.getBlockState(state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below(2) : pos.below());
-        return dirt.is(PearBlockTags.PEAR_GROWABLE_ON);
+        return random.nextInt(1) == 0;
     }
 
     @Override

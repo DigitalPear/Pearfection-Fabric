@@ -1,5 +1,5 @@
 {
-  "parent": "pearfection:block/template_lampear",
+  "parent": "pearfection:block/template_lampear_hanging",
   "textures": {
     "texture": "pearfection:block/copper_lampear"
   }

@@ -1,0 +1,29 @@
+{
+  "type": "pearfection:enormous_lampear",
+  "base_block_provider": {
+    "id": "pearfection:lampear_flesh",
+    "properties": {
+      "down": "true",
+      "east": "true",
+      "north": "true",
+      "south": "true",
+      "up": "true",
+      "west": "true"
+    }
+  },
+  "foliage_provider": "pearfection:callery_leaves",
+  "fruit_provider": "pearfection:lampear_fruit",
+  "fruit_spawn_chance": 0.2,
+  "height_provider": {
+    "type": "minecraft:uniform",
+    "max_inclusive": 35,
+    "min_inclusive": 32
+  },
+  "max_grow_through_hardness": 1.4,
+  "stem_provider": {
+    "id": "pearfection:callery_stem",
+    "properties": {
+      "axis": "y"
+    }
+  }
+}

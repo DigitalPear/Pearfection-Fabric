@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "pearfection:block/callery_sprout"
+    "model": "pearfection:item/callery_sprout"
   }
 }

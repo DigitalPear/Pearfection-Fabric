@@ -5,6 +5,7 @@ import net.digitalpear.pearfection.common.datagens.tags.PearfectionBlockTagProvi
 import net.digitalpear.pearfection.common.datagens.tags.PearfectionItemTagProvider;
 import net.digitalpear.pearfection.common.datagens.PearDynamicRegistriesProvider;
 import net.digitalpear.pearfection.init.PearBlockSoundSets;
+import net.digitalpear.pearfection.init.PearBlockStateProviders;
 import net.digitalpear.pearfection.init.PearFeatures;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
@@ -28,6 +29,7 @@ public class PearfectionDatagens implements DataGeneratorEntrypoint {
 
     @Override
     public void buildRegistry(RegistrySetBuilder registryBuilder) {
+        registryBuilder.add(Registries.BLOCK_STATE_PROVIDER, PearBlockStateProviders::bootstrap);
         registryBuilder.add(Registries.FEATURE, PearFeatures::bootstrap);
         registryBuilder.add(Registries.BLOCK_SOUND_SET, PearBlockSoundSets::bootstrap);
     }

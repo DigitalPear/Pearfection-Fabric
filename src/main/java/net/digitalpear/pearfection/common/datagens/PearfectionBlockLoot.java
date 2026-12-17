@@ -46,6 +46,4 @@ public class PearfectionBlockLoot extends FabricBlockLootSubProvider {
         dropPottedContents(flowerPotBlock);
         dropSelf(flowerPotBlock.getPotted());
     }
-
-
 }

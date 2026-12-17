@@ -24,7 +24,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class CalleryTwigBlock extends VegetationBlock implements BonemealableBlock {
     public static final int MAX_AGE = 7;
     public static final IntegerProperty AGE = BlockStateProperties.AGE_7;
-    protected static final VoxelShape SHAPE = Shapes.create(5.0D, 0.0D, 5.0D, 11.0D, 8.0D, 11.0D);
+    protected static final VoxelShape SHAPE = Block.column(6, 0, 11);
 
     public CalleryTwigBlock(Properties settings) {
         super(settings.randomTicks());
@@ -39,8 +39,7 @@ public class CalleryTwigBlock extends VegetationBlock implements BonemealableBlo
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        Vec3 vec3d = state.getOffset(pos);
-        return SHAPE.move(vec3d.x, vec3d.y, vec3d.z);
+        return SHAPE;
     }
 
     protected int getGrowthAmount(Level world) {

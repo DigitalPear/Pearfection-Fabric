@@ -20,6 +20,7 @@ public class PearDynamicRegistriesProvider extends FabricDynamicRegistryProvider
 
     @Override
     protected void configure(HolderLookup.Provider registries, Entries entries) {
+        entries.addAll(registries.lookupOrThrow(Registries.BLOCK_STATE_PROVIDER));
         entries.addAll(registries.lookupOrThrow(Registries.FEATURE));
         entries.addAll(registries.lookupOrThrow(Registries.BLOCK_SOUND_SET));
     }

@@ -1,28 +1,60 @@
 package net.digitalpear.pearfection.common.features;
 
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.valueproviders.FloatProvider;
-import net.minecraft.util.valueproviders.IntProvider;
-import net.minecraft.util.valueproviders.UniformFloat;
-import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.util.valueproviders.*;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class EnormousLampearFeature extends HugeLampearFeature {
+public class EnormousLampearFeature implements Feature {
     public Direction branchDisallowedDirection = Direction.UP;
 
+    public static final MapCodec<EnormousLampearFeature> CODEC = RecordCodecBuilder.mapCodec((instance) ->
+            instance.group(
+                            BlockStateProvider.CODEC.fieldOf("stem_provider").forGetter((config) -> config.trunkProviders),
+                            BlockStateProvider.CODEC.fieldOf("foliage_provider").forGetter((config) -> config.foliageProviders),
+                            BlockStateProvider.CODEC.fieldOf("base_block_provider").forGetter((config) -> config.baseBlockProviders),
+                            BlockStateProvider.CODEC.fieldOf("fruit_provider").forGetter((config) -> config.fruitProviders),
+                            IntProviders.POSITIVE_CODEC.fieldOf("height_provider").forGetter((config) -> config.height),
+                            FloatProviders.codec(0.0f).fieldOf("max_grow_through_hardness").orElse(ConstantFloat.of(1.4f)).forGetter(config -> config.maxGrowThroughHardness),
+                            FloatProviders.codec(0f, 1.0f).fieldOf("fruit_spawn_chance").orElse(ConstantFloat.of(0.2f)).forGetter(config -> config.fruitSpawnChance))
+                    .apply(instance, EnormousLampearFeature::new));
+    public final Holder<BlockStateProvider> trunkProviders;
+    public final Holder<BlockStateProvider> foliageProviders;
+    public final Holder<BlockStateProvider> baseBlockProviders;
+    public final Holder<BlockStateProvider> fruitProviders;
+    public final FloatProvider maxGrowThroughHardness;
+    public final FloatProvider fruitSpawnChance;
+    public final IntProvider height;
+
     public EnormousLampearFeature(Holder<BlockStateProvider> trunkProviders, Holder<BlockStateProvider> foliageProviders, Holder<BlockStateProvider> baseBlockProviders, Holder<BlockStateProvider> fruitProviders, IntProvider height, FloatProvider maxGrowThroughHardness, FloatProvider fruitSpawnChance) {
-        super(trunkProviders, foliageProviders, baseBlockProviders, fruitProviders, height, maxGrowThroughHardness, fruitSpawnChance);
+        this.trunkProviders = trunkProviders;
+        this.foliageProviders = foliageProviders;
+        this.baseBlockProviders = baseBlockProviders;
+        this.fruitProviders = fruitProviders;
+        this.height = height;
+        this.maxGrowThroughHardness = maxGrowThroughHardness;
+        this.fruitSpawnChance = fruitSpawnChance;
+    }
+    public EnormousLampearFeature(Holder<BlockStateProvider> trunkProviders, Holder<BlockStateProvider> foliageProviders, Holder<BlockStateProvider> baseBlockProviders, Holder<BlockStateProvider> fruitProviders, IntProvider height) {
+        this(trunkProviders, foliageProviders, baseBlockProviders, fruitProviders, height, ConstantFloat.of(1.4f), ConstantFloat.of(0.2f));
+    }
+
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     @Override

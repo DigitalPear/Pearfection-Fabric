@@ -14,10 +14,9 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class LampearBlock extends LanternBlock {
-    protected static final VoxelShape STANDING_SHAPE = Shapes.or(
-            Shapes.box(5.0D, 0.0D, 5.0D, 11.0D, 6.0D, 11.0D),
-            Shapes.box(6.0D, 6.0D, 6.0D, 10.0D, 9.0D, 10.0D));
-    protected static final VoxelShape HANGING_SHAPE = STANDING_SHAPE.move(0.0F, 0.0625F, 0.0F).optimize();
+    private static final VoxelShape SHAPE_STANDING = Shapes.or(Block.column(4.0F, 6.0F, 9.0F), Block.column(6.0F, 0.0F, 6.0F));
+
+    private static final VoxelShape SHAPE_HANGING = SHAPE_STANDING.move((double)0.0F, (double)0.0625F, (double)0.0F).optimize();
 
     public LampearBlock(Properties settings) {
         super(settings);
@@ -26,7 +25,7 @@ public class LampearBlock extends LanternBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.getValue(HANGING) ? HANGING_SHAPE : STANDING_SHAPE;
+        return state.getValue(HANGING) ? SHAPE_HANGING : SHAPE_STANDING;
     }
 
     @Override

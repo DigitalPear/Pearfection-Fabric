@@ -11,6 +11,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.*;
 
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -56,7 +57,7 @@ public class HugeLampearFeature implements Feature {
     }
 
     public static boolean isReplaceable(Float growThroughToughness, BlockState state) {
-        return (!state.is(PearBlockTags.HUGE_PEAR_CANNOT_REPLACE) && state.getBlock().defaultDestroyTime() <= growThroughToughness);
+        return state.isAir() || state.is(Blocks.WATER) || (!state.is(PearBlockTags.HUGE_PEAR_CANNOT_REPLACE) && state.getBlock().defaultDestroyTime() <= growThroughToughness);
     }
 
 

@@ -1,10 +1,20 @@
 package net.digitalpear.pearfection.init;
 
 import net.digitalpear.pearfection.Pearfection;
+import net.digitalpear.pearfection.common.features.EnormousLampearFeature;
+import net.digitalpear.pearfection.common.features.HugeLampearFeature;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.random.WeightedList;
+import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 
 
 public class PearFeatures {
@@ -13,34 +23,23 @@ public class PearFeatures {
     public static final ResourceKey<Feature> ENORMOUS_LAMPEAR = ResourceKey.create(Registries.FEATURE, Pearfection.id("enormous_lampear"));
 
     public static void bootstrap(final BootstrapContext<Feature> context) {
-//        context.register(HUGE_LAMPEAR, new HugeLampearFeature())
+        HolderGetter<BlockStateProvider> providerHolderGetter = context.lookup(Registries.BLOCK_STATE_PROVIDER);
+        context.register(HUGE_LAMPEAR, new HugeLampearFeature(
+                BlockStateProvider.holderOf(PearBlocks.CALLERY_STEM),
+                providerHolderGetter.getOrThrow(PearBlockStateProviders.CALLERY_LEAVES),
+                BlockStateProvider.holderOf(PearBlocks.LAMPEAR_FLESH),
+                providerHolderGetter.getOrThrow(PearBlockStateProviders.LAMPEAR_FRUIT),
+                UniformInt.of(3, 4)
+        ));
 
-//        ConfiguredFeatures.register(featureRegisterable, HUGE_LAMPEAR, PearFeatures.HUGE_LAMPEAR,
-//                createDefaultConfig(UniformIntProvider.create(3, 4))
-//        );
-//        ConfiguredFeatures.register(featureRegisterable, ENORMOUS_LAMPEAR, PearFeatures.ENORMOUS_LAMPEAR,
-//                createDefaultConfig(UniformIntProvider.create(32, 35))
-//        );
+        context.register(ENORMOUS_LAMPEAR, new EnormousLampearFeature(
+                BlockStateProvider.holderOf(PearBlocks.CALLERY_STEM),
+                providerHolderGetter.getOrThrow(PearBlockStateProviders.CALLERY_LEAVES),
+                BlockStateProvider.holderOf(PearBlocks.LAMPEAR_FLESH),
+                providerHolderGetter.getOrThrow(PearBlockStateProviders.LAMPEAR_FRUIT),
+                UniformInt.of(32, 35)
+        ));
     }
-//
-//    public static HugeLampearFeature createDefaultConfig(IntProvider heightProvider){
-//
-//        DataPool.Builder<BlockState> LEAVES = new DataPool.Builder<BlockState>()
-//                .add(PearBlocks.CALLERY.getLeaves().getDefaultState(), 2)
-//                .add(PearBlocks.FLOWERING_CALLERY_LEAVES.getDefaultState(), 1);
-//        DataPool.Builder<BlockState> FRUITS = new DataPool.Builder<BlockState>()
-//                .add(PearBlocks.LAMPEAR.getDefaultState().with(LampearBlock.HANGING, true), 200)
-//                .add(PearBlocks.COPPER_LAMPEAR.getDefaultState().with(LampearBlock.HANGING, true), 1);
-//
-//        return new HugeLampearFeatureConfig(
-//                SimpleBlockStateProvider.of(PearBlocks.CALLERY.getLog()),
-//                new WeightedBlockStateProvider(LEAVES),
-//                SimpleBlockStateProvider.of(PearBlocks.LAMPEAR_FLESH),
-//                new WeightedBlockStateProvider(FRUITS),
-//                heightProvider
-//        );
-//    }
 
-    public static void init(){
-    }
+    public static void init(){}
 }
