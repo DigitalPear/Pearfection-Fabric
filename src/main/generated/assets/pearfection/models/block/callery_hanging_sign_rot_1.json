@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_hanging_sign_rot_1",
+  "textures": {
+    "all": "pearfection:block/callery_hanging_sign",
+    "particle": "pearfection:block/stripped_callery_stem"
+  }
+}

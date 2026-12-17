@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_callery_twig": {
+      "conditions": {
+        "items": [
+          {
+            "items": "pearfection:callery_twig"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "pearfection:stick"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_callery_twig"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "pearfection:stick"
+    ]
+  }
+}

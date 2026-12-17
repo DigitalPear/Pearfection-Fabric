@@ -1,115 +1,83 @@
 package net.digitalpear.pearfection.common.datagens;
 
 import net.digitalpear.pearfection.Pearfection;
+import net.digitalpear.pearfection.client.PearTexturedModels;
 import net.digitalpear.pearfection.init.PearBlocks;
 import net.digitalpear.pearfection.init.PearItems;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
-import net.minecraft.block.Block;
-import net.minecraft.data.client.*;
-import net.minecraft.registry.Registries;
-import net.minecraft.state.property.Properties;
-import net.minecraft.util.Identifier;
+import net.digitalpear.pearfection.init.data.PearBlockFamilies;
+import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-import java.util.Optional;
+import static net.minecraft.client.data.models.BlockModelGenerators.*;
 
 public class PearfectionModelProvider extends FabricModelProvider {
-    public PearfectionModelProvider(FabricDataOutput output) {
+
+    public PearfectionModelProvider(FabricPackOutput output) {
         super(output);
     }
-    /*
-        CODE FOR LAMPEAR MODEL GENERATION
-     */
-    public static final Model TEMPLATE_LAMPEAR = block("template_lampear", TextureKey.ALL);
-    public static final Model TEMPLATE_LAMPEAR_HANGING = block("template_lampear_hanging", TextureKey.ALL);
 
-    private static Model block(String parent, TextureKey... requiredTextureKeys) {
-        return new Model(Optional.of(Pearfection.id("block/" + parent)), Optional.empty(), requiredTextureKeys);
-    }
-    private static Model block(Identifier parent, TextureKey... requiredTextureKeys) {
-        return new Model(Optional.of(parent.withPrefixedPath("block/")), Optional.empty(), requiredTextureKeys);
+    @Override
+    public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
+        registerLantern(blockModelGenerators, PearBlocks.LAMPEAR);
+        registerLantern(blockModelGenerators, PearBlocks.COPPER_LAMPEAR);
+
+        blockModelGenerators.family(PearBlocks.CALLERY_PLANKS).generateFor(PearBlockFamilies.CALLERY_PLANKS);
+        blockModelGenerators.createShelf(PearBlocks.CALLERY_SHELF, PearBlocks.STRIPPED_CALLERY_STEM);
+        blockModelGenerators.woodProvider(PearBlocks.CALLERY_STEM).logWithHorizontal(PearBlocks.CALLERY_STEM).wood(PearBlocks.CALLERY_WOOD);
+        blockModelGenerators.woodProvider(PearBlocks.STRIPPED_CALLERY_STEM).logWithHorizontal(PearBlocks.STRIPPED_CALLERY_STEM).wood(PearBlocks.STRIPPED_CALLERY_WOOD);
+
+        blockModelGenerators.createTrivialCube(PearBlocks.CALLERY_LEAVES);
+        blockModelGenerators.createTrivialCube(PearBlocks.FLOWERING_CALLERY_LEAVES);
+        blockModelGenerators.createPlant(PearBlocks.CALLERY_TWIG, PearBlocks.POTTED_CALLERY_TWIG, PlantType.NOT_TINTED);
+        blockModelGenerators.createPlant(PearBlocks.CALLERY_SPROUT, PearBlocks.POTTED_CALLERY_SPROUT, PlantType.NOT_TINTED);
+
+        createLampearFlesh(blockModelGenerators, PearBlocks.LAMPEAR_FLESH);
     }
 
     @Override
-    public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
-        registerLantern(blockStateModelGenerator, PearBlocks.LAMPEAR);
-        registerLantern(blockStateModelGenerator, PearBlocks.COPPER_LAMPEAR);
-        blockStateModelGenerator.registerSimpleCubeAll(PearBlocks.FLOWERING_CALLERY_LEAVES);
-        blockStateModelGenerator.registerDoubleBlock(PearBlocks.CALLERY_VINE, BlockStateModelGenerator.TintType.NOT_TINTED);
-        blockStateModelGenerator.registerFlowerPotPlant(PearBlocks.CALLERY_SPROUT, PearBlocks.POTTED_CALLERY_SPROUT, BlockStateModelGenerator.TintType.NOT_TINTED);
-        blockStateModelGenerator.registerFlowerPotPlant(PearBlocks.CALLERY_TWIG, PearBlocks.POTTED_CALLERY_TWIG, BlockStateModelGenerator.TintType.NOT_TINTED);
-
-        PearBlocks.CALLERY.generateModels(blockStateModelGenerator);
-
-        registerPearBlock(blockStateModelGenerator, PearBlocks.LAMPEAR_FLESH);
-
-    }
-
-    public static void makeStuff(BlockStateModelGenerator blockStateModelGenerator, Block planks, Block stairs, Block slab, Block fence, Block fenceGate, Block button, Block pressurePlate){
-        BlockStateModelGenerator.BlockTexturePool texturePool = blockStateModelGenerator.registerCubeAllModelTexturePool(planks);
-        texturePool.stairs(stairs);
-        texturePool.slab(slab);
-        texturePool.fence(fence);
-        texturePool.fenceGate(fenceGate);
-        texturePool.button(button);
-        texturePool.pressurePlate(pressurePlate);
-    }
-
-    @Override
-    public void generateItemModels(ItemModelGenerator itemModelGenerator) {
-        itemModelGenerator.register(PearBlocks.CALLERY.getBoatItem(), Models.GENERATED);
-        itemModelGenerator.register(PearBlocks.CALLERY.getChestBoatItem(), Models.GENERATED);
-        itemModelGenerator.register(PearBlocks.CALLERY.getSignItem(), Models.GENERATED);
-        itemModelGenerator.register(PearBlocks.CALLERY.getHangingSignItem(), Models.GENERATED);
-        itemModelGenerator.register(PearItems.PEAR_TART, Models.GENERATED);
-
-    }
-
-    public void makeParticles(BlockStateModelGenerator blockStateModelGenerator, Block particle, Block sign, Block wallSign){
-        Identifier identifier = Models.PARTICLE.upload(sign, TextureMap.particle(Pearfection.id("block/" + Registries.BLOCK.getId(particle).getPath())), blockStateModelGenerator.modelCollector);
-        blockStateModelGenerator.blockStateCollector.accept(BlockStateModelGenerator.createSingletonBlockState(sign, identifier));
-        blockStateModelGenerator.blockStateCollector.accept(BlockStateModelGenerator.createSingletonBlockState(wallSign, identifier));
+    public void generateItemModels(ItemModelGenerators itemModelGenerators) {
+        itemModelGenerators.generateFlatItem(PearBlocks.LAMPEAR.asItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(PearBlocks.COPPER_LAMPEAR.asItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(PearItems.CALLERY_BOAT, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(PearItems.CALLERY_CHEST_BOAT, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(PearItems.PEAR_TART, ModelTemplates.FLAT_ITEM);
     }
 
     /*
         USE BASE MODELS TO GENERATE MODELS
      */
-    public final void registerLantern(BlockStateModelGenerator blockStateModelGenerator, Block lantern){
-        Identifier HANGING = TEMPLATE_LAMPEAR_HANGING.upload(lantern, "_hanging", TextureMap.all(lantern), blockStateModelGenerator.modelCollector);
-        Identifier STANDING = TEMPLATE_LAMPEAR.upload(lantern, TextureMap.all(lantern), blockStateModelGenerator.modelCollector);
-
-        blockStateModelGenerator.registerItemModel(lantern.asItem());
-        blockStateModelGenerator.blockStateCollector.accept(VariantsBlockStateSupplier.create(lantern)
-                .coordinate(BlockStateModelGenerator.createBooleanModelMap(Properties.HANGING, HANGING, STANDING)));
+    public final void registerLantern(BlockModelGenerators blockStateModelGenerator, Block lantern){
+        MultiVariant hanging = BlockModelGenerators.plainVariant(PearTexturedModels.LAMPEAR.createWithSuffix(lantern, "_hanging", blockStateModelGenerator.modelOutput));
+        MultiVariant ground = BlockModelGenerators.plainVariant(PearTexturedModels.LAMPEAR_HANGING.create(lantern, blockStateModelGenerator.modelOutput));
+        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.dispatch(lantern).with(createBooleanModelDispatch(BlockStateProperties.HANGING, hanging, ground)));
     }
 
-    public final void registerPearBlock(BlockStateModelGenerator blockStateModelGenerator, Block pearBlock) {
-        Identifier outerID = Models.TEMPLATE_SINGLE_FACE.upload(pearBlock, TextureMap.texture(pearBlock), blockStateModelGenerator.modelCollector);
-        Identifier insideID = Models.TEMPLATE_SINGLE_FACE.upload(pearBlock, "_inside", TextureMap.texture(getId(pearBlock, "_inside")), blockStateModelGenerator.modelCollector);
-        blockStateModelGenerator.blockStateCollector.accept(MultipartBlockStateSupplier.create(pearBlock).with(When.create().set(Properties.NORTH, true), BlockStateVariant.create().put(VariantSettings.MODEL, outerID)).with(When.create().set(Properties.EAST, true), BlockStateVariant.create().put(VariantSettings.MODEL, outerID).put(VariantSettings.Y, VariantSettings.Rotation.R90).put(VariantSettings.UVLOCK, true)).with(When.create().set(Properties.SOUTH, true), BlockStateVariant.create().put(VariantSettings.MODEL, outerID).put(VariantSettings.Y, VariantSettings.Rotation.R180).put(VariantSettings.UVLOCK, true)).with(When.create().set(Properties.WEST, true), BlockStateVariant.create().put(VariantSettings.MODEL, outerID).put(VariantSettings.Y, VariantSettings.Rotation.R270).put(VariantSettings.UVLOCK, true)).with(When.create().set(Properties.UP, true), BlockStateVariant.create().put(VariantSettings.MODEL, outerID).put(VariantSettings.X, VariantSettings.Rotation.R270).put(VariantSettings.UVLOCK, true)).with(When.create().set(Properties.DOWN, true), BlockStateVariant.create().put(VariantSettings.MODEL, outerID).put(VariantSettings.X, VariantSettings.Rotation.R90).put(VariantSettings.UVLOCK, true)).with(When.create().set(Properties.NORTH, false), BlockStateVariant.create().put(VariantSettings.MODEL, insideID)).with(When.create().set(Properties.EAST, false), BlockStateVariant.create().put(VariantSettings.MODEL, insideID).put(VariantSettings.Y, VariantSettings.Rotation.R90).put(VariantSettings.UVLOCK, false)).with(When.create().set(Properties.SOUTH, false), BlockStateVariant.create().put(VariantSettings.MODEL, insideID).put(VariantSettings.Y, VariantSettings.Rotation.R180).put(VariantSettings.UVLOCK, false)).with(When.create().set(Properties.WEST, false), BlockStateVariant.create().put(VariantSettings.MODEL, insideID).put(VariantSettings.Y, VariantSettings.Rotation.R270).put(VariantSettings.UVLOCK, false)).with(When.create().set(Properties.UP, false), BlockStateVariant.create().put(VariantSettings.MODEL, insideID).put(VariantSettings.X, VariantSettings.Rotation.R270).put(VariantSettings.UVLOCK, false)).with(When.create().set(Properties.DOWN, false), BlockStateVariant.create().put(VariantSettings.MODEL, insideID).put(VariantSettings.X, VariantSettings.Rotation.R90).put(VariantSettings.UVLOCK, false)));
-        blockStateModelGenerator.registerParentedItemModel(pearBlock, TexturedModel.CUBE_ALL.upload(pearBlock, "_inventory", blockStateModelGenerator.modelCollector));
-    }
-
-
-
-
-
-
-
-    public static Identifier getItemId(Block block) {
-        Identifier identifier = Registries.BLOCK.getId(block);
-        return identifier.withPrefixedPath("item/");
-    }
-    public static Identifier getId(Block block) {
-        Identifier identifier = Registries.BLOCK.getId(block);
-        return identifier.withPrefixedPath("block/");
-    }
-    public static Identifier getId(Block block, String suffix) {
-        return getId(block).withSuffixedPath(suffix);
-    }
-    public static Identifier getId(String prefix, Block block) {
-        Identifier identifier = Registries.BLOCK.getId(block);
-        identifier = identifier.withPrefixedPath(prefix);
-        return identifier.withPrefixedPath("block/");
+    public final void createLampearFlesh(BlockModelGenerators blockStateModelGenerator, final Block block) {
+        Identifier outsideTexture = ModelLocationUtils.getModelLocation(block);
+        Identifier insideTexture = ModelLocationUtils.getModelLocation(block, "_inside");
+        MultiVariant skin = BlockModelGenerators.plainVariant(ModelTemplates.SINGLE_FACE.create(outsideTexture, TextureMapping.defaultTexture(block), blockStateModelGenerator.modelOutput));
+        MultiVariant skinless = BlockModelGenerators.plainVariant(ModelTemplates.SINGLE_FACE.create(insideTexture, TextureMapping.defaultTexture(block), blockStateModelGenerator.modelOutput));
+        blockStateModelGenerator.blockStateOutput.accept(MultiPartGenerator.multiPart(block)
+                .with(BlockModelGenerators.condition().term(BlockStateProperties.NORTH, true), skin)
+                .with(BlockModelGenerators.condition().term(BlockStateProperties.EAST, true), skin.with(BlockModelGenerators.Y_ROT_90).with(UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BlockStateProperties.SOUTH, true), skin.with(BlockModelGenerators.Y_ROT_180).with(UV_LOCK))
+                .with(condition().term(BlockStateProperties.WEST, true), skin.with(BlockModelGenerators.Y_ROT_270).with(UV_LOCK))
+                .with(BlockModelGenerators.condition().term(BlockStateProperties.UP, true), skin.with(X_ROT_270).with(UV_LOCK))
+                .with(condition().term(BlockStateProperties.DOWN, true), skin.with(X_ROT_90).with(UV_LOCK))
+                .with(condition().term(BlockStateProperties.NORTH, false), skinless).with(condition().term(BlockStateProperties.EAST, false), skinless.with(Y_ROT_90))
+                .with(condition().term(BlockStateProperties.SOUTH, false), skinless.with(Y_ROT_180)).with(condition().term(BlockStateProperties.WEST, false), skinless.with(Y_ROT_270)).with(condition().term(BlockStateProperties.UP, false), skinless.with(X_ROT_270))
+                .with(condition().term(BlockStateProperties.DOWN, false), skinless.with(X_ROT_90)));
+        blockStateModelGenerator.registerSimpleItemModel(block, TexturedModel.CUBE.createWithSuffix(block, "_inventory", blockStateModelGenerator.modelOutput));
     }
 }

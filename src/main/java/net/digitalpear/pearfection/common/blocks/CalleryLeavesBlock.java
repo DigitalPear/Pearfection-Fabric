@@ -1,82 +1,46 @@
 package net.digitalpear.pearfection.common.blocks;
 
 import net.digitalpear.pearfection.init.PearBlocks;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Fertilizable;
-import net.minecraft.block.LeavesBlock;
-import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.registry.tag.BlockTags;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldAccess;
-import net.minecraft.world.WorldView;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.BonemealSource;
+import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 
+import java.util.Optional;
 import java.util.OptionalInt;
 
-public class CalleryLeavesBlock extends LeavesBlock implements Fertilizable {
+public class CalleryLeavesBlock extends UntintedParticleLeavesBlock implements BonemealableBlock {
 
-    boolean bearsFruit;
-    public CalleryLeavesBlock(boolean bearsFruit, Settings settings) {
-        super(settings);
-        this.bearsFruit = bearsFruit;
+    public CalleryLeavesBlock(float leafParticleChance, ParticleOptions leafParticle, Optional<AmbientLeavesBlockSoundPlayer> ambientLeavesBlockSoundPlayer, Properties properties) {
+        super(leafParticleChance, leafParticle, ambientLeavesBlockSoundPlayer, properties);
     }
 
     @Override
-    public void scheduledTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
-        world.setBlockState(pos, updateDistanceFromLogs(state, world, pos), 3);
-    }
-
-    private static BlockState updateDistanceFromLogs(BlockState state, WorldAccess world, BlockPos pos) {
-        int i = 7;
-        BlockPos.Mutable mutable = new BlockPos.Mutable();
-        Direction[] var5 = Direction.values();
-
-        for (Direction direction : var5) {
-            mutable.set(pos, direction);
-            i = Math.min(i, getDistanceFromLog(world.getBlockState(mutable)) + 1);
-            if (i == 1) {
-                break;
-            }
-        }
-
-        return state.with(DISTANCE, i);
-    }
-
-    private static int getDistanceFromLog(BlockState state) {
-        return getOptionalDistanceFromLog(state).orElse(7);
-    }
-
-    public static OptionalInt getOptionalDistanceFromLog(BlockState state) {
-        if (state.isIn(BlockTags.LOGS) || state.isOf(PearBlocks.LAMPEAR_FLESH)) {
-            return OptionalInt.of(0);
-        } else {
-            return state.contains(DISTANCE) ? OptionalInt.of(state.get(DISTANCE)) : OptionalInt.empty();
-        }
+    public BlockPos getParticlePos(BlockPos blockPos) {
+        return blockPos.below();
     }
 
     @Override
-    public BlockState getPlacementState(ItemPlacementContext ctx) {
-        return updateDistanceFromLogs(super.getPlacementState(ctx), ctx.getWorld(), ctx.getBlockPos());
-    }
-
-    @Override
-    public boolean isFertilizable(WorldView world, BlockPos pos, BlockState state) {
-        return this.bearsFruit && world.getBlockState(pos.down()).isAir();
-    }
-
-    public boolean canGrow(World world, Random random, BlockPos pos, BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
         return true;
     }
 
     @Override
-    public BlockPos getFertilizeParticlePos(BlockPos pos) {
-        return pos.down();
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+        return level.getBlockState(pos.below()).isAir();
     }
 
-    public void grow(ServerWorld world, Random random, BlockPos pos, BlockState state) {
-        world.setBlockState(pos.down(), PearBlocks.LAMPEAR.getDefaultState().with(LampearBlock.HANGING, true), 2);
+    @Override
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+        level.setBlock(pos.below(), PearBlocks.LAMPEAR.defaultBlockState().setValue(LampearBlock.HANGING, true), 2);
     }
 }

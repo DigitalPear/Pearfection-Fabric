@@ -1,0 +1,7 @@
+{
+  "break_sound": "pearfection:block.lampear_flesh.break",
+  "fall_sound": "pearfection:block.lampear_flesh.fall",
+  "hit_sound": "pearfection:block.lampear_flesh.hit",
+  "place_sound": "pearfection:block.lampear_flesh.place",
+  "step_sound": "pearfection:block.lampear_flesh.step"
+}

@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
-      "model": "pearfection:block/callery_sign"
+    "facing=east": {
+      "model": "pearfection:block/callery_wall_sign",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "pearfection:block/callery_wall_sign",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "pearfection:block/callery_wall_sign"
+    },
+    "facing=west": {
+      "model": "pearfection:block/callery_wall_sign",
+      "y": 90
     }
   }
 }

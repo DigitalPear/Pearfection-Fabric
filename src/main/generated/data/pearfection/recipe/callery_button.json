@@ -1,13 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "redstone",
+  "group": "wooden_button",
   "ingredients": [
-    {
-      "item": "pearfection:callery_planks"
-    }
+    "pearfection:callery_planks"
   ],
   "result": {
-    "count": 1,
     "id": "pearfection:callery_button"
   }
 }

@@ -1,13 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
+  "group": "wooden_fence",
   "key": {
-    "#": {
-      "item": "minecraft:stick"
-    },
-    "W": {
-      "item": "pearfection:callery_planks"
-    }
+    "#": "minecraft:stick",
+    "W": "pearfection:callery_planks"
   },
   "pattern": [
     "W#W",

@@ -1,41 +1,41 @@
 package net.digitalpear.pearfection.common.features;
 
-import com.mojang.serialization.Codec;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.PillarBlock;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.math.intprovider.UniformIntProvider;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.world.StructureWorldAccess;
-import net.minecraft.world.gen.feature.Feature;
-import net.minecraft.world.gen.feature.util.FeatureContext;
-import net.minecraft.world.gen.stateprovider.BlockStateProvider;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.valueproviders.FloatProvider;
+import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.util.valueproviders.UniformFloat;
+import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class EnormousLampearFeature extends Feature<HugeLampearFeatureConfig> {
+public class EnormousLampearFeature extends HugeLampearFeature {
     public Direction branchDisallowedDirection = Direction.UP;
-    public EnormousLampearFeature(Codec<HugeLampearFeatureConfig> configCodec) {
-        super(configCodec);
+
+    public EnormousLampearFeature(Holder<BlockStateProvider> trunkProviders, Holder<BlockStateProvider> foliageProviders, Holder<BlockStateProvider> baseBlockProviders, Holder<BlockStateProvider> fruitProviders, IntProvider height, FloatProvider maxGrowThroughHardness, FloatProvider fruitSpawnChance) {
+        super(trunkProviders, foliageProviders, baseBlockProviders, fruitProviders, height, maxGrowThroughHardness, fruitSpawnChance);
     }
 
     @Override
-    public boolean generate(FeatureContext<HugeLampearFeatureConfig> context) {
-        BlockPos origin = context.getOrigin().up();
-        StructureWorldAccess world = context.getWorld();
-        Random random = context.getRandom();
-        HugeLampearFeatureConfig config = context.getConfig();
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos blockPos) {
+        BlockPos origin = blockPos.above();
 
-        int baseMaxY = config.height.get(random);
-        int maxY = origin.getY() < (world.getTopY() - baseMaxY) ? baseMaxY : world.getTopY() - origin.getY() - baseMaxY/2;
-        int height = random.nextBetween(maxY/2, maxY);
+        int baseMaxY = height.sample(random);
+        int maxY = origin.getY() < (level.getMaxY() - baseMaxY) ? baseMaxY : level.getMaxY() - origin.getY() - baseMaxY/2;
+        int height = random.nextIntBetweenInclusive(maxY/2, maxY);
         int branchChance = 5;
         int foliageChance = 5;
 
-        if (!(origin.getY() > world.getBottomY() + 4) && !(origin.getY() < world.getTopY() - baseMaxY)){
+        if (!(origin.getY() > level.getMinY() + 4) && !(origin.getY() < level.getMaxY() - baseMaxY)){
             return false;
         }
 
@@ -43,162 +43,157 @@ public class EnormousLampearFeature extends Feature<HugeLampearFeatureConfig> {
         Direction leanDirection = HugeLampearFeature.getRandomHorizontalDirection(random, Direction.UP, Direction.DOWN);
 
         Map<BlockPos, BlockState> placements = new HashMap<>();
-        BlockPos.iterate(origin, origin.add(1, height/2, 1)).forEach(pos -> {
-            if (HugeLampearFeature.isReplaceable(config.maxGrowThroughHardness.get(random), world.getBlockState(pos))){
-                placements.put(pos, config.trunkProviders.get(random, pos));
+        BlockPos.betweenClosed(origin, origin.offset(1, height/2, 1)).forEach(pos -> {
+            if (HugeLampearFeature.isReplaceable(maxGrowThroughHardness.sample(random), level.getBlockState(pos))){
+                placements.put(pos, trunkProviders.value().getState(level, random, pos));
             }
         });
         /*
             Place Trunk
          */
         for (int i = 0; i < height/2; i++){
-            placeTrunkLayer(Direction.NORTH, Direction.Axis.Y, currentPos, context, branchChance, height);
+            placeTrunkLayer(Direction.NORTH, Direction.Axis.Y, currentPos, level, random, origin, branchChance, height);
 
             if (currentPos.getY() > origin.getY() + height/4 && random.nextInt(100) < foliageChance){
-                currentPos = currentPos.offset(leanDirection);
+                currentPos = currentPos.relative(leanDirection);
                 if (random.nextBoolean()){
-                    placeFoliage(world, currentPos.up(), config, 1, 1);
+                    placeFoliage(level, random, currentPos.above(), 1, 1);
                 }
             }
             else{
-                currentPos = currentPos.up();
+                currentPos = currentPos.above();
             }
         }
-        placeFoliage(world, currentPos.up(), config, 2, 3);
+        placeFoliage(level, random, currentPos.above(), 2, 3);
         for (int i = 0; i < height/2; i++){
-            placeTrunkLayer(Direction.UP, leanDirection.getAxis(), currentPos, context, branchChance, height);
+            placeTrunkLayer(Direction.UP, leanDirection.getAxis(), currentPos, level, random, origin, branchChance, height);
 
 
             if (random.nextInt(100) < 15){
-                currentPos = currentPos.up();
+                currentPos = currentPos.above();
                 if (random.nextBoolean()){
-                    placeFoliage(world, currentPos.up(), config, 1, 1);
+                    placeFoliage(level, random, currentPos.above(), 1, 1);
                 }
             }
             else{
-                currentPos = currentPos.offset(leanDirection);
+                currentPos = currentPos.relative(leanDirection);
             }
         }
-        currentPos = currentPos.offset(leanDirection);
-        placeFoliage(world, currentPos, config, 1, 2);
-//        for (BlockPos pos : BlockPos.iterate(currentPos.add(0, -2, 0), currentPos.add(1, -2, 1))) {
+        currentPos = currentPos.relative(leanDirection);
+        placeFoliage(level, random, currentPos, 1, 2);
+//        for (BlockPos pos : BlockPos.betweenClosed(currentPos.add(0, -2, 0), currentPos.add(1, -2, 1))) {
 //            placeBlock(config, world, pos, config.trunkProviders.get(random, pos));
 //        }
-        placeTrunkLayer(Direction.NORTH, Direction.Axis.Y, currentPos, context, branchChance, height);
+        placeTrunkLayer(Direction.NORTH, Direction.Axis.Y, currentPos, level, random, origin, branchChance, height);
 
-        placeFoliage(world, currentPos.up(), config, 2, 3);
+        placeFoliage(level, random, currentPos.above(), 2, 3);
 
 
         /*
             Place Base
          */
-        for (BlockPos pos : BlockPos.iterate(origin.add(-2, -1, -2), origin.add(2, -2, 2))) {
-            placeBlock(config, world, pos, config.baseBlockProviders.get(random, pos));
+        for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-2, -1, -2), origin.offset(2, -2, 2))) {
+            placeBlock(level, random, pos, baseBlockProviders.value().getState(level, random, pos));
         }
-        for (BlockPos pos : BlockPos.iterate(origin.add(-3, -3, -3), origin.add(3, -7, 3))) {
-            placeBlock(config, world, pos, config.baseBlockProviders.get(random, pos));
+        for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-3, -3, -3), origin.offset(3, -7, 3))) {
+            placeBlock(level, random, pos, baseBlockProviders.value().getState(level, random, pos));
         }
         return true;
     }
 
 
-    public void placeTrunkLayer(Direction baseDirection, Direction.Axis rotationAxis, BlockPos currentPos, FeatureContext<HugeLampearFeatureConfig> context, int branchChance, int height){
-        HugeLampearFeatureConfig config = context.getConfig();
-        BlockPos origin = context.getOrigin();
-        StructureWorldAccess world = context.getWorld();
-        Random random = context.getRandom();
+    public void placeTrunkLayer(Direction baseDirection, Direction.Axis rotationAxis, BlockPos currentPos, WorldGenLevel level, RandomSource random, BlockPos origin, int branchChance, int height){
 
         List<Direction> directions = List.of(
                 baseDirection,
-                baseDirection.rotateClockwise(rotationAxis),
-                baseDirection.rotateClockwise(rotationAxis).rotateClockwise(rotationAxis),
-                baseDirection.rotateClockwise(rotationAxis).rotateClockwise(rotationAxis).rotateClockwise(rotationAxis)
+                baseDirection.getClockWise(rotationAxis),
+                baseDirection.getClockWise(rotationAxis).getClockWise(rotationAxis),
+                baseDirection.getClockWise(rotationAxis).getClockWise(rotationAxis).getClockWise(rotationAxis)
         );
-        BlockState state = config.trunkProviders.get(random, currentPos).withIfExists(PillarBlock.AXIS, rotationAxis);
-        placeBlock(config, world, currentPos, state);
+        BlockState state = trunkProviders.value().getState(level, random, currentPos).trySetValue(RotatedPillarBlock.AXIS, rotationAxis);
+        placeBlock(level, random, currentPos, state);
         for (Direction direction1 : directions) {
-            BlockPos pos = currentPos.offset(direction1);
-            placeBlock(config, world, pos, state);
+            BlockPos pos = currentPos.relative(direction1);
+            placeBlock(level, random, pos, state);
 
             if (currentPos.getY() > origin.getY() + height/4 && random.nextInt(100) < branchChance){
-                placeBranch(world, pos, config);
+                placeBranch(level, pos, random);
             }
         }
     }
 
 
-
-    public void placeBlock(HugeLampearFeatureConfig config, StructureWorldAccess world, BlockPos pos, BlockState state){
-        if (HugeLampearFeature.isReplaceable(config.maxGrowThroughHardness.get(world.getRandom()), world.getBlockState(pos))){
-            world.setBlockState(pos, state, 3);
+    public void placeBlock(WorldGenLevel world, RandomSource random, BlockPos pos, Holder<BlockStateProvider> holder){
+        placeBlock(world, random, pos, holder.value().getState(world, random, pos));
+    }
+    public void placeBlock(WorldGenLevel world, RandomSource random, BlockPos pos, BlockState state){
+        if (HugeLampearFeature.isReplaceable(maxGrowThroughHardness.sample(random), world.getBlockState(pos))){
+            world.setBlock(pos, state, 3);
         }
     }
-    public void placeBranch(StructureWorldAccess world, BlockPos pos, HugeLampearFeatureConfig config){
-        Random random = world.getRandom();
+    public void placeBranch(WorldGenLevel level, BlockPos pos, RandomSource random){
         Direction direction = HugeLampearFeature.getRandomHorizontalDirection(random, Direction.UP, Direction.DOWN, branchDisallowedDirection);
         BlockPos currentPos = pos;
-        UniformIntProvider branchLength = UniformIntProvider.create(3, 6);
+        UniformInt branchLength = UniformInt.of(3, 6);
 
-        for (int i = 0; i < branchLength.get(random); i++){
-            placeBlock(config, world, currentPos, config.trunkProviders.get(random, currentPos).withIfExists(PillarBlock.AXIS, direction.getAxis()));
+        for (int i = 0; i < branchLength.sample(random); i++){
+            placeBlock(level, random, currentPos, trunkProviders.value().getState(level, random, currentPos).trySetValue(RotatedPillarBlock.AXIS, direction.getAxis()));
             if (random.nextFloat() < 0.3){
-                currentPos = currentPos.up();
-                placeBlock(config, world, currentPos, config.trunkProviders.get(random, currentPos).withIfExists(PillarBlock.AXIS, direction.getAxis()));
+                currentPos = currentPos.above();
+                placeBlock(level, random, currentPos, trunkProviders.value().getState(level, random, currentPos).trySetValue(RotatedPillarBlock.AXIS, direction.getAxis()));
             }
-            currentPos = currentPos.offset(direction);
+            currentPos = currentPos.relative(direction);
         }
-        placeBigPear(world, currentPos.down(), config);
+        placeBigPear(level, random, currentPos.below());
     }
 
-    public void placeBigPear(StructureWorldAccess world, BlockPos pos, HugeLampearFeatureConfig config){
-        Random random = world.getRandom();
-        placeBlock(config, world, pos, config.trunkProviders.get(random, pos.down()));
-        placeFoliage(world, pos, config, 1, 1);
-        placeBlock(config, world, pos.down(), config.baseBlockProviders.get(random, pos.down()));
+    public void placeBigPear(WorldGenLevel world, RandomSource random, BlockPos pos){
+        placeBlock(world, random, pos, trunkProviders);
+        placeFoliage(world, random, pos, 1, 1);
+        placeBlock(world, random, pos.below(), baseBlockProviders);
 
-        for (BlockPos pos1 : BlockPos.iterate(pos.down(1).add(-1, 0, -1), pos.down(2).add(1, 0, 1))) {
-            placeBlock(config, world, pos1, config.baseBlockProviders.get(random, pos1));
+        for (BlockPos pos1 : BlockPos.betweenClosed(pos.below(1).offset(-1, 0, -1), pos.below(2).offset(1, 0, 1))) {
+            placeBlock(world, random, pos1, baseBlockProviders);
         }
     }
-    public void placeLeaf(StructureWorldAccess world, BlockPos pos, HugeLampearFeatureConfig config){
-        placeBlock(config, world, pos, config.foliageProviders.get(world.getRandom(), pos));
+    public void placeLeaf(WorldGenLevel world, RandomSource random, BlockPos pos){
+        placeBlock(world, random, pos, foliageProviders.value().getState(world, random, pos));
     }
 
-    public void placeFoliage(StructureWorldAccess world, BlockPos blockPos, HugeLampearFeatureConfig config, int min, int max){
-        Random random = world.getRandom();
-        int width = random.nextBetween(min, max);
+    public void placeFoliage(WorldGenLevel world, RandomSource random, BlockPos blockPos, int min, int max){
+        int width = random.nextIntBetweenInclusive(min, max);
         int y = 1;
         float radius = (float)(width + y + width) * 0.333F + 0.5F;
 
 
-        for (BlockPos currentBlockPos : BlockPos.iterate(blockPos.add(-width, -y, -width), blockPos.add(width, y, width))) {
+        for (BlockPos currentBlockPos : BlockPos.betweenClosed(blockPos.offset(-width, -y, -width), blockPos.offset(width, y, width))) {
             /*
                 Place leaves
             */
-            if (currentBlockPos.getSquaredDistance(blockPos) <= (double) (radius * radius) && world.getBlockState(currentBlockPos).isAir()) {
-                placeLeaf(world, currentBlockPos, config);
+            if (currentBlockPos.distSqr(blockPos) <= (double) (radius * radius) && world.getBlockState(currentBlockPos).isAir()) {
+                placeLeaf(world, random, currentBlockPos);
             }
         }
-        for (BlockPos currentBlockPos : BlockPos.iterate(blockPos.add(-width, -y, -width).down(), blockPos.add(width, y, width).down())) {
+        for (BlockPos currentBlockPos : BlockPos.betweenClosed(blockPos.offset(-width, -y, -width).below(), blockPos.offset(width, y, width).below())) {
             if (world.getBlockState(currentBlockPos).isAir() && random.nextFloat() < 0.6f) {
                 /*
                     Place leaves
                  */
-                placeLeaf(world, currentBlockPos, config);
+                placeLeaf(world, random, currentBlockPos);
 
                 /*
                     Place fruit
                  */
                 if (random.nextFloat() < 0.4){
                     for (int i = 0; i < random.nextInt(3); i++){
-                        if (world.getBlockState(currentBlockPos.down(i)).isAir()){
-                            currentBlockPos = currentBlockPos.down(i);
-                            placeLeaf(world, currentBlockPos, config);
+                        if (world.getBlockState(currentBlockPos.below(i)).isAir()){
+                            currentBlockPos = currentBlockPos.below(i);
+                            placeLeaf(world, random, currentBlockPos);
                         }
                     }
                 }
-                if (random.nextFloat() < config.fruitSpawnChance.get(random)){
-                    placeLeaf(world, currentBlockPos.down(), config);
+                if (random.nextFloat() < fruitSpawnChance.sample(random)){
+                    placeLeaf(world, random, currentBlockPos.below());
                 }
             }
         }

@@ -1,14 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "group": "hanging_sign",
+  "group": "wooden_hanging_sign",
   "key": {
-    "#": {
-      "item": "pearfection:stripped_callery_stem"
-    },
-    "X": {
-      "item": "minecraft:chain"
-    }
+    "#": "pearfection:stripped_callery_stem",
+    "X": "minecraft:iron_chain"
   },
   "pattern": [
     "X X",

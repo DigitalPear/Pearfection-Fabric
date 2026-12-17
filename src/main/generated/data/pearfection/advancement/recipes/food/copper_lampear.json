@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "pearfection:copper_lampear"
+        "recipes": "pearfection:copper_lampear"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

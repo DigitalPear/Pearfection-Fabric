@@ -1,13 +1,13 @@
 package net.digitalpear.pearfection.init.tags;
 
 import net.digitalpear.pearfection.Pearfection;
-import net.minecraft.item.Item;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.registry.tag.TagKey;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+
 
 public class PearItemTags {
-    public static final TagKey<Item> CALLERY_STEMS = tag("callery_stems");
 
     public static final TagKey<Item> EATABLE_ON_DISH = compatTag("bountifulfares", "eatable_on_dish");
 
@@ -19,6 +19,6 @@ public class PearItemTags {
     }
 
     private static TagKey<Item> compatTag(String namespace, String id){
-        return TagKey.of(RegistryKeys.ITEM, Identifier.of(namespace, id));
+        return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(namespace, id));
     }
 }

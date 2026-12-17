@@ -1,23 +1,30 @@
 package net.digitalpear.pearfection.init;
 
-import net.digitalpear.pearfection.Pearfection;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.sound.BlockSoundGroup;
-import net.minecraft.sound.SoundEvent;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.level.block.sounds.BlockSoundCollection;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+
+import java.util.Optional;
 
 public class PearSoundEvents {
-    public static final SoundEvent BLOCK_LAMPEAR_FLESH_BREAK = register("block.lampear_flesh.break");
-    public static final SoundEvent BLOCK_LAMPEAR_FLESH_STEP = register("block.lampear_flesh.step");
-    public static final SoundEvent BLOCK_LAMPEAR_FLESH_HIT = register("block.lampear_flesh.hit");
-    public static final SoundEvent BLOCK_LAMPEAR_FLESH_PLACE = register("block.lampear_flesh.place");
+    public static final BlockSoundCollection<Optional<Holder<SoundEvent>>> BLOCK_LAMPEAR = registerForBlockSoundSet(PearBlockSoundSets.LAMPEAR_FLESH);
 
-    public static final BlockSoundGroup BLOCK_SOUND_PEAR = new BlockSoundGroup(2.0F, 1.0F, BLOCK_LAMPEAR_FLESH_BREAK, BLOCK_LAMPEAR_FLESH_STEP,
-            BLOCK_LAMPEAR_FLESH_PLACE, BLOCK_LAMPEAR_FLESH_HIT, BLOCK_LAMPEAR_FLESH_HIT);
+    private static BlockSoundCollection<Optional<Holder<SoundEvent>>> registerForBlockSoundSet(final ResourceKey<BlockSoundSet> blockSoundSet) {
+        return registerForBlockSoundCollection(BlockSoundCollection.createIdsForBlockSoundSet(blockSoundSet));
+    }
+    private static BlockSoundCollection<Optional<Holder<SoundEvent>>> registerForBlockSoundCollection(final BlockSoundCollection<Identifier> ids) {
+        return ids.map((id) -> Optional.of(registerForHolder(id, id)));
+    }
+    private static Holder<SoundEvent> registerForHolder(final Identifier id, final Identifier soundId) {
+        return Registry.registerForHolder(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(soundId));
+    }
 
+    public static void init() {
 
-    private static SoundEvent register(String id) {
-        return Registry.register(Registries.SOUND_EVENT, Pearfection.id(id), SoundEvent.of(Pearfection.id(id)));
     }
 }

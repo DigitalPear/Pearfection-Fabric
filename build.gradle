@@ -1,7 +1,6 @@
 plugins {
-    id 'fabric-loom' version '1.10.+'
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
     id 'maven-publish'
-    id "me.shedaniel.unified-publishing" version "0.1.+"
 }
 
 version = project.mod_version
@@ -20,21 +19,18 @@ repositories {
             includeGroup "maven.modrinth"
         }
     }
-    maven {
-        name = 'TerraformersMC'
-        url = 'https://maven.terraformersmc.com/'
-    }
 }
-
+loom {
+    accessWidenerPath = file("src/main/resources/${modid}.classtweaker")
+}
 dependencies {
     // To change the versions see the gradle.properties file
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+//    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
     // Fabric API. This is technically optional, but you probably want it anyway.
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-    modImplementation include("com.terraformersmc.terraform-api:terraform-wood-api-v1:${project.terraform_version}")
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
     //compileOnly "maven.modrinth:bountiful-fares:${project.bountifulfares}"
 }
@@ -48,7 +44,7 @@ processResources {
     }
 }
 
-def targetJavaVersion = 21
+def targetJavaVersion = 25
 tasks.withType(JavaCompile).configureEach {
     // ensure that the encoding is set to UTF-8, no matter what the system default is
     // this fixes some edge cases with special characters not displaying correctly
@@ -65,7 +61,7 @@ java {
     if (JavaVersion.current() < javaVersion) {
         toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
     }
-    archivesBaseName = project.modid + "-" + project.minecraft_version
+//    archivesBaseName = project.modid + "-" + project.minecraft_version
     // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
     // if it is present.
     // If you remove this line, sources will not be generated.
@@ -119,39 +115,6 @@ sourceSets {
             srcDirs += [
                     'src/main/generated'
             ]
-        }
-    }
-}
-unifiedPublishing {
-    project {
-        displayName = "${project.minecraft_version}-${project.mod_version}" // Optional, name of the file
-        changelog = '''<ul>
-  <li>Updated to 1.21.3.</li>
-</ul> '''
-        releaseType = "release" // Optional, use "release", "beta" or "alpha"
-        gameVersions = ["1.21.1", "${project.minecraft_version}"]
-        gameLoaders = ["fabric"]
-
-        mainPublication tasks.remapJar // Declares the publicated jar
-
-        relations {
-            depends { // Mark as a required dependency
-                curseforge = "fabric-api" // Optional, project slug
-                modrinth = "fabric-api" // Optional, project slug or id
-            }
-            includes {} // Mark as an included dependency
-            optional {} // Mark as an optional dependency
-            conflicts {} // Mark as a conflicted dependency
-        }
-
-        curseforge {
-            token = System.getenv("CF_TOKEN")
-            id = "837277" // Required, must be a string, ID of CurseForge project
-        }
-
-        modrinth {
-            token = System.getenv("MODRINTH_TOKEN")
-            id = "h77S83wP" // Required, must be a string, ID of Modrinth project
         }
     }
 }

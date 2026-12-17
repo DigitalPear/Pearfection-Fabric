@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "pearfection:pear_tart"
+        "recipes": "pearfection:pear_tart"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

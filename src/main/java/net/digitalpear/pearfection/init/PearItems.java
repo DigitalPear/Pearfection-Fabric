@@ -1,54 +1,39 @@
 package net.digitalpear.pearfection.init;
 
-import net.digitalpear.pearfection.Pearfection;
-import net.digitalpear.pearfection.init.data.PearFoodComponents;
-import net.digitalpear.pearfection.init.data.Woodset;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.block.Block;
-import net.minecraft.item.*;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
+import net.digitalpear.pearfection.init.data.PearConsumables;
+import net.digitalpear.pearfection.init.data.PearFoods;
+import net.digitalpear.pearfection.init.ids.PearBlockItemIds;
+import net.digitalpear.pearfection.init.ids.PearItemIds;
+import net.minecraft.core.Direction;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+
+import java.util.function.Function;
 
 
 public class PearItems {
 
-    public static Item createItem(String blockID, Item item){
-        return Registry.register(Registries.ITEM, Pearfection.id(blockID), item);
+    private static Item createItem(ResourceKey<Item> blockID, final Function<Item.Properties, Item> itemFactory, Item.Properties item){
+        return Items.registerItem(blockID, itemFactory, item);
     }
-
-    public static Item createSignItem(Block sign, Block wallSign) {
-        return new SignItem(new Item.Settings().maxCount(16), sign, wallSign);
+    private static Item createItem(ResourceKey<Item> blockID, Item.Properties item){
+        return createItem(blockID, Item::new, item);
     }
-    public static Item createHangingSignItem(Block sign, Block wallSign) {
-        return new HangingSignItem(sign, wallSign, new Item.Settings().maxCount(16));
+    private static Item registerBoat(final ResourceKey<Item> id, final EntityType<? extends AbstractBoat> type) {
+        return createItem(id, BoatItem::new, (new Item.Properties()).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(type).dispensed(DispenseBehaviorIds.BOAT));
     }
-
-    public static final Item PEAR_TART = createItem("pear_tart", new Item(new Item.Settings().food(PearFoodComponents.PEAR_TART)));
+    public static final Item CALLERY_SIGN = Items.registerBlock(PearBlockItemIds.CALLERY_SIGN, PearBlocks.CALLERY_SIGN, ((b, p) -> new StandingAndWallBlockItem(b, PearBlocks.CALLERY_WALL_SIGN, Direction.DOWN, p)), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE).stacksTo(16).signText());
+    public static final Item CALLERY_HANGING_SIGN = Items.registerBlock(PearBlockItemIds.CALLERY_HANGING_SIGN, PearBlocks.CALLERY_HANGING_SIGN, (b, p) -> new HangingSignItem(b, PearBlocks.CALLERY_HANGING_WALL_SIGN, p), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE).stacksTo(16).signText());
+    public static final Item CALLERY_STAIRS = Items.registerBlock(PearBlockItemIds.CALLERY_STAIRS, PearBlocks.CALLERY_STAIRS);
+    public static final Item CALLERY_SLAB = Items.registerBlock(PearBlockItemIds.CALLERY_SLAB, PearBlocks.CALLERY_SLAB);
+    public static final Item PEAR_TART = createItem(PearItemIds.PEAR_TART, new Item.Properties().food(PearFoods.PEAR_TART, PearConsumables.LAMPEAR));
+    public static final Item CALLERY_BOAT = registerBoat(PearItemIds.CALLERY_BOAT, PearEntityTypes.CALLERY_BOAT);
+    public static final Item CALLERY_CHEST_BOAT = registerBoat(PearItemIds.CALLERY_CHEST_BOAT, PearEntityTypes.CALLERY_CHEST_BOAT);
 
     public static void init(){
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {
-            entries.addAfter(Items.MANGROVE_CHEST_BOAT, PearBlocks.CALLERY.getBoatItem(), PearBlocks.CALLERY.getChestBoatItem());
-        });
-        Woodset.addToBuildingTab(Items.MANGROVE_BUTTON, PearBlocks.CALLERY);
-
-
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(entries -> {
-            entries.addAfter(Items.MANGROVE_PROPAGULE, PearBlocks.CALLERY_TWIG, PearBlocks.CALLERY_SPROUT, PearBlocks.CALLERY_VINE);
-
-            entries.addAfter(Items.RED_MUSHROOM_BLOCK, PearBlocks.LAMPEAR_FLESH);
-            entries.addAfter(Items.MANGROVE_LEAVES, PearBlocks.CALLERY.getLeaves(), PearBlocks.FLOWERING_CALLERY_LEAVES);
-
-            entries.addAfter(Items.MANGROVE_LOG, PearBlocks.CALLERY.getLog());
-        });
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FOOD_AND_DRINK).register(entries -> {
-            entries.addBefore(Items.APPLE, PearBlocks.LAMPEAR, PearBlocks.COPPER_LAMPEAR);
-            entries.addBefore(Items.PUMPKIN_PIE, PEAR_TART);
-        });
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(entries -> {
-            entries.addAfter(Items.SOUL_LANTERN, PearBlocks.LAMPEAR, PearBlocks.COPPER_LAMPEAR);
-
-            entries.addAfter(Items.MANGROVE_HANGING_SIGN, PearBlocks.CALLERY.getSignItem(), PearBlocks.CALLERY.getHangingSignItem());
-        });
-
     }
 }

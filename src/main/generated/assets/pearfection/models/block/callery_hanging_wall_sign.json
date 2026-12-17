@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_hanging_sign",
+  "textures": {
+    "all": "pearfection:block/callery_hanging_sign",
+    "particle": "pearfection:block/stripped_callery_stem"
+  }
+}

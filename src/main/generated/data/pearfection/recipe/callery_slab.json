@@ -1,10 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "building",
+  "group": "wooden_slab",
   "key": {
-    "#": {
-      "item": "pearfection:callery_planks"
-    }
+    "#": "pearfection:callery_planks"
   },
   "pattern": [
     "###"

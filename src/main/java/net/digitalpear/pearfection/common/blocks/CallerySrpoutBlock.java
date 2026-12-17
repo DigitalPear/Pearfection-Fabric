@@ -2,56 +2,48 @@ package net.digitalpear.pearfection.common.blocks;
 
 import com.mojang.serialization.MapCodec;
 import net.digitalpear.pearfection.init.PearBlocks;
-import net.minecraft.block.*;
-import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Vec3d;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.world.BlockView;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldView;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 
-public class CallerySrpoutBlock extends PlantBlock implements Fertilizable {
+public class CallerySrpoutBlock extends VegetationBlock implements BonemealableBlock {
 
-    protected static final VoxelShape SHAPE = Block.createCuboidShape(2.0D, 0.0D, 2.0D, 14.0D, 12.0D, 14.0D);
+    protected static final VoxelShape SHAPE = Shapes.create(2.0D, 0.0D, 2.0D, 14.0D, 12.0D, 14.0D);
 
-    public CallerySrpoutBlock(Settings settings) {
+    public CallerySrpoutBlock(Properties settings) {
         super(settings);
     }
 
-    public static final MapCodec<CallerySrpoutBlock> CODEC = createCodec(CallerySrpoutBlock::new);
     @Override
-    protected MapCodec<? extends PlantBlock> getCodec() {
-        return CODEC;
-    }
-
-
-    @Override
-    public boolean isFertilizable(WorldView world, BlockPos pos, BlockState state) {
-        return true;
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        Vec3 vec3d = state.getOffset(pos);
+        return SHAPE.move(vec3d.x, vec3d.y, vec3d.z);
     }
 
     @Override
-    public boolean canGrow(World world, Random random, BlockPos pos, BlockState state) {
-        return world.getBlockState(pos.up()).isAir();
-    }
-
-    public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        Vec3d vec3d = state.getModelOffset(world, pos);
-        return SHAPE.offset(vec3d.x, vec3d.y, vec3d.z);
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
+        return level.getBlockState(pos.above()).isAir();
     }
 
     @Override
-    public boolean canReplace(BlockState state, ItemPlacementContext context) {
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
         return false;
     }
 
+
     @Override
-    public void grow(ServerWorld world, Random random, BlockPos pos, BlockState state) {
-        TallPlantBlock.placeAt(world, PearBlocks.CALLERY_VINE.getDefaultState(), pos, 3);
-        world.setBlockState(pos.down(), Blocks.ROOTED_DIRT.getDefaultState(), 3);
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+        DoublePlantBlock.placeAt(level, PearBlocks.CALLERY_VINE.defaultBlockState(), pos, 3);
+        level.setBlock(pos.below(), Blocks.ROOTED_DIRT.defaultBlockState(), 3);
     }
 }

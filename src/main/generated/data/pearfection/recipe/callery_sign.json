@@ -1,14 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "group": "sign",
+  "group": "wooden_sign",
   "key": {
-    "#": {
-      "item": "pearfection:callery_planks"
-    },
-    "X": {
-      "item": "minecraft:stick"
-    }
+    "#": "pearfection:callery_planks",
+    "X": "minecraft:stick"
   },
   "pattern": [
     "###",

@@ -1,108 +1,112 @@
 package net.digitalpear.pearfection.common.blocks;
 
-import net.digitalpear.pearfection.init.PearConfiguredFeatures;
+import net.digitalpear.pearfection.init.PearFeatures;
 import net.digitalpear.pearfection.init.tags.PearBlockTags;
-import net.minecraft.block.*;
-import net.minecraft.block.enums.DoubleBlockHalf;
-import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Vec3d;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.world.BlockView;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldView;
-import net.minecraft.world.gen.feature.ConfiguredFeature;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BonemealSource;
+import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class CalleryVineBlock extends TallPlantBlock implements Fertilizable {
-    public RegistryKey<ConfiguredFeature<?, ?>> hugePear;
-    public RegistryKey<ConfiguredFeature<?, ?>> enormousPear;
-    protected static final VoxelShape TOP = Block.createCuboidShape(1.0D, 0.0D, 1.0D, 15.0D, 12.0D, 15.0D);
-    protected static final VoxelShape BOTTOM = Block.createCuboidShape(1.0D, 0.0D, 1.0D, 15.0D, 16.0D, 15.0D);
+public class CalleryVineBlock extends DoublePlantBlock implements BonemealableBlock {
+    public ResourceKey<Feature> hugePear;
+    public ResourceKey<Feature> enormousPear;
+    protected static final VoxelShape TOP = Shapes.box(1.0D, 0.0D, 1.0D, 15.0D, 12.0D, 15.0D);
+    protected static final VoxelShape BOTTOM = Shapes.box(1.0D, 0.0D, 1.0D, 15.0D, 16.0D, 15.0D);
 
-    public CalleryVineBlock(RegistryKey<ConfiguredFeature<?, ?>> hugePear, RegistryKey<ConfiguredFeature<?, ?>> enormousPear, Settings settings) {
+    public CalleryVineBlock(ResourceKey<Feature> hugePear, ResourceKey<Feature> enormousPear, BlockBehaviour.Properties settings) {
         super(settings);
         this.hugePear = hugePear;
         this.enormousPear = enormousPear;
     }
-    public CalleryVineBlock(RegistryKey<ConfiguredFeature<?, ?>> hugePear, Settings settings) {
+    public CalleryVineBlock(ResourceKey<Feature> hugePear, Properties settings) {
         super(settings);
         this.hugePear = hugePear;
         this.enormousPear = hugePear;
     }
-    public CalleryVineBlock(Settings settings) {
-        super(settings.ticksRandomly());
-        this.hugePear = PearConfiguredFeatures.HUGE_LAMPEAR;
-        this.enormousPear = PearConfiguredFeatures.ENORMOUS_LAMPEAR;
-    }
-
-
-
-    @Override
-    public boolean isFertilizable(WorldView world, BlockPos pos, BlockState state) {
-        return true;
+    public CalleryVineBlock(Properties settings) {
+        super(settings);
+        this.hugePear = PearFeatures.HUGE_LAMPEAR;
+        this.enormousPear = PearFeatures.ENORMOUS_LAMPEAR;
     }
 
     @Override
-    public boolean canGrow(World world, Random random, BlockPos pos, BlockState state) {
-        BlockState dirt = world.getBlockState(state.get(HALF) == DoubleBlockHalf.UPPER ? pos.down(2) : pos.down());
-        return dirt.isIn(PearBlockTags.PEAR_GROWABLE_ON);
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        VoxelShape SHAPE = state.getValue(HALF) == DoubleBlockHalf.UPPER ? TOP : BOTTOM;
+        Vec3 vec3d = state.getOffset(pos);
+        return SHAPE.move(vec3d.x, vec3d.y, vec3d.z);
     }
 
-
-    public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        VoxelShape SHAPE = state.get(HALF) == DoubleBlockHalf.UPPER ? TOP : BOTTOM;
-        Vec3d vec3d = state.getModelOffset(world, pos);
-        return SHAPE.offset(vec3d.x, vec3d.y, vec3d.z);
-    }
     @Override
-    public boolean canReplace(BlockState state, ItemPlacementContext context) {
+    protected boolean canBeReplaced(BlockState state, Fluid fluid) {
         return false;
     }
 
     @Override
-    public void onBlockAdded(BlockState state, World world, BlockPos pos, BlockState oldState, boolean notify) {
-        BlockState dirt = world.getBlockState(state.get(HALF) == DoubleBlockHalf.UPPER ? pos.down(2) : pos.down());
-        if (!world.isClient() && dirt.isIn(PearBlockTags.ENORMOUS_PEAR_GROWABLE_ON)) {
-            world.syncWorldEvent(3009, pos, 0);
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        BlockState dirt = level.getBlockState(state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below(2) : pos.below());
+        if (!level.isClientSide() && dirt.is(PearBlockTags.ENORMOUS_PEAR_GROWABLE_ON)) {
+            level.levelEvent(3009, pos, 0);
         }
-        super.onBlockAdded(state, world, pos, oldState, notify);
+        super.onPlace(state, level, pos, oldState, movedByPiston);
     }
 
     @Override
-    public void grow(ServerWorld world, Random random, BlockPos pos, BlockState state) {
-        if (pos.getY() <= world.getBottomY() + 1 && pos.getY() + 4 < world.getTopY()) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
+        return false;
+    }
+
+    @Override
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+        BlockState dirt = level.getBlockState(state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below(2) : pos.below());
+        return dirt.is(PearBlockTags.PEAR_GROWABLE_ON);
+    }
+
+    @Override
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+        if (pos.getY() <= level.getMinY() + 1 && pos.getY() + 4 < level.getMaxY()) {
             return;
         }
-        BlockState dirt = world.getBlockState(state.get(HALF) == DoubleBlockHalf.UPPER ? pos.down(2) : pos.down());
+        BlockState dirt = level.getBlockState(state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below(2) : pos.below());
         boolean hasSpaceForEnormous = true;
 
-        BlockPos startingPos = state.get(HALF) == DoubleBlockHalf.UPPER ? pos.down() : pos;
-        world.setBlockState(startingPos, Blocks.AIR.getDefaultState(), 1);
-        world.setBlockState(startingPos.up(), Blocks.AIR.getDefaultState(), 1);
+        BlockPos startingPos = state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below() : pos;
+        level.setBlock(startingPos, Blocks.AIR.defaultBlockState(), 1);
+        level.setBlock(startingPos.above(), Blocks.AIR.defaultBlockState(), 1);
 
-        for (BlockPos pos1 : BlockPos.iterate(pos, pos.add(1, 10, 1))) {
-            if ((world.getBlockState(pos1).isIn(PearBlockTags.HUGE_PEAR_CANNOT_REPLACE) || world.getBlockState(pos1).getBlock().getHardness() >= 1.5 || world.getBlockState(pos1).isOf(Blocks.WATER))){
+        for (BlockPos pos1 : BlockPos.betweenClosed(pos, pos.offset(1, 10, 1))) {
+            if ((level.getBlockState(pos1).is(PearBlockTags.HUGE_PEAR_CANNOT_REPLACE) || level.getBlockState(pos1).getBlock().defaultDestroyTime() >= 1.5 || !level.getFluidState(pos1).is(Fluids.EMPTY))){
                 hasSpaceForEnormous = false;
                 break;
             }
         }
-
-        if (hasSpaceForEnormous && dirt.isIn(PearBlockTags.ENORMOUS_PEAR_GROWABLE_ON)){
-            world.getRegistryManager().getOptional(RegistryKeys.CONFIGURED_FEATURE).flatMap((registry) ->
-                    registry.getEntry(enormousPear)).ifPresent((reference) ->
-                    reference.value().generate(world, world.getChunkManager().getChunkGenerator(),
-                            random, startingPos));
+        if (hasSpaceForEnormous && dirt.is(PearBlockTags.ENORMOUS_PEAR_GROWABLE_ON)){
+            generateIt(enormousPear, level, startingPos, random);
         }
         else{
-            world.getRegistryManager().getOptional(RegistryKeys.CONFIGURED_FEATURE).flatMap((registry) ->
-                    registry.getEntry(hugePear)).ifPresent((reference) ->
-                    reference.value().generate(world, world.getChunkManager().getChunkGenerator(),
-                            random, startingPos));
+            generateIt(hugePear, level, startingPos, random);
         }
-
+    }
+    public void generateIt(final ResourceKey<Feature> featureResourceKey,final ServerLevel level, final BlockPos startingPos, final RandomSource random) {
+        level.registryAccess().lookup(Registries.FEATURE).flatMap((registry) ->
+                registry.get(featureResourceKey)).ifPresent((reference) ->
+                reference.value().place(level, level.getChunkSource().getGenerator(), random, startingPos));
     }
 }

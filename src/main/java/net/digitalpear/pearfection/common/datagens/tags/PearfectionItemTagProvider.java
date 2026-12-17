@@ -1,47 +1,48 @@
 package net.digitalpear.pearfection.common.datagens.tags;
 
-import net.digitalpear.pearfection.init.PearBlocks;
-import net.digitalpear.pearfection.init.PearItems;
+import net.digitalpear.pearfection.init.ids.PearBlockIds;
+import net.digitalpear.pearfection.init.ids.PearBlockItemIds;
+import net.digitalpear.pearfection.init.tags.PearBlockItemTags;
 import net.digitalpear.pearfection.init.tags.PearItemTags;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockItemTags;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
-import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.registry.tag.ItemTags;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 
 import java.util.concurrent.CompletableFuture;
 
-public class PearfectionItemTagProvider extends FabricTagProvider.ItemTagProvider {
+public class PearfectionItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
-
-    public PearfectionItemTagProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> completableFuture) {
-        super(output, completableFuture, new PearfectionBlockTagProvider(output, completableFuture));
+    public PearfectionItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
+        super(output, registryLookupFuture, new PearfectionBlockTagProvider(output, registryLookupFuture));
     }
 
     @Override
-    protected void configure(RegistryWrapper.WrapperLookup arg) {
+    protected void addTags(HolderLookup.Provider registries) {
+        tag(PearBlockItemTags.CALLERY_STEMS.item())
+                .add(PearBlockItemIds.CALLERY_STEM.item())
+                .add(PearBlockItemIds.STRIPPED_CALLERY_STEM.item())
+                .add(PearBlockItemIds.CALLERY_WOOD.item())
+                .add(PearBlockItemIds.STRIPPED_CALLERY_WOOD.item());
 
-        getOrCreateTagBuilder(ItemTags.PLANKS).add(PearBlocks.CALLERY.getPlanks().asItem());
-        getOrCreateTagBuilder(ItemTags.WOODEN_FENCES).add(PearBlocks.CALLERY.getFence().asItem());
-        getOrCreateTagBuilder(ItemTags.FENCE_GATES).add(PearBlocks.CALLERY.getFenceGate().asItem());
-        getOrCreateTagBuilder(ItemTags.WOODEN_DOORS).add(PearBlocks.CALLERY.getDoor().asItem());
-        getOrCreateTagBuilder(ItemTags.WOODEN_TRAPDOORS).add(PearBlocks.CALLERY.getTrapDoor().asItem());
-        getOrCreateTagBuilder(ItemTags.WOODEN_PRESSURE_PLATES).add(PearBlocks.CALLERY.getPressurePlate().asItem());
-        getOrCreateTagBuilder(ItemTags.WOODEN_BUTTONS).add(PearBlocks.CALLERY.getButton().asItem());
-        getOrCreateTagBuilder(ItemTags.WOODEN_SLABS).add(PearBlocks.CALLERY.getSlab().asItem());
-        getOrCreateTagBuilder(ItemTags.WOODEN_STAIRS).add(PearBlocks.CALLERY.getStairs().asItem());
-        getOrCreateTagBuilder(ItemTags.LOGS_THAT_BURN).forceAddTag(PearItemTags.CALLERY_STEMS);
-        getOrCreateTagBuilder(ItemTags.LEAVES).add(PearBlocks.CALLERY.getLeaves().asItem()).add(PearBlocks.FLOWERING_CALLERY_LEAVES.asItem());
-        getOrCreateTagBuilder(ItemTags.SIGNS).add(PearBlocks.CALLERY.getSignItem());
-        getOrCreateTagBuilder(ItemTags.HANGING_SIGNS).add(PearBlocks.CALLERY.getHangingSignItem());
-        getOrCreateTagBuilder(ItemTags.SAPLINGS).add(PearBlocks.CALLERY_TWIG.asItem());
+        tag(ItemTags.PLANKS).add(PearBlockItemIds.CALLERY_PLANKS.item());
+        tag(ItemTags.WOODEN_STAIRS).add(PearBlockItemIds.CALLERY_PLANKS.item());
+        tag(ItemTags.WOODEN_SLABS).add(PearBlockItemIds.CALLERY_PLANKS.item());
+        tag(ItemTags.WOODEN_FENCES).add(PearBlockItemIds.CALLERY_PLANKS.item());
+        tag(ItemTags.FENCE_GATES).add(PearBlockItemIds.CALLERY_PLANKS.item());
+        tag(ItemTags.WOODEN_DOORS).add(PearBlockItemIds.CALLERY_PLANKS.item());
+        tag(ItemTags.WOODEN_TRAPDOORS).add(PearBlockItemIds.CALLERY_PLANKS.item());
+        tag(ItemTags.LEAVES).add(PearBlockItemIds.CALLERY_LEAVES.item()).add(PearBlockItemIds.FLOWERING_CALLERY_LEAVES.item());
+        tag(ItemTags.WOODEN_PRESSURE_PLATES).add(PearBlockItemIds.CALLERY_PLANKS.item());
+        tag(ItemTags.SIGNS).add(PearBlockItemIds.CALLERY_SIGN.item());
+        tag(ItemTags.HANGING_SIGNS).add(PearBlockItemIds.CALLERY_HANGING_SIGN.item());
+        tag(ItemTags.SAPLINGS).add(PearBlockItemIds.CALLERY_SPROUT.item());
+        tag(ConventionalBlockItemTags.TALL_FLOWERS.item()).add(PearBlockItemIds.CALLERY_VINE.item());
 
-
-        getOrCreateTagBuilder(PearItemTags.CALLERY_STEMS)
-                .add(PearBlocks.CALLERY.getLog().asItem()).add(PearBlocks.CALLERY.getStrippedLog().asItem())
-                .add(PearBlocks.CALLERY.getWood().asItem()).add(PearBlocks.CALLERY.getStrippedWood().asItem());
-
-        getOrCreateTagBuilder(ConventionalItemTags.FRUIT_FOODS).add(PearBlocks.LAMPEAR.asItem()).add(PearBlocks.COPPER_LAMPEAR.asItem());
-        getOrCreateTagBuilder(PearItemTags.EATABLE_ON_DISH).add(PearBlocks.LAMPEAR.asItem()).add(PearBlocks.COPPER_LAMPEAR.asItem());
+        tag(ConventionalItemTags.FRUIT_FOODS).add(PearBlockItemIds.LAMPEAR.item()).add(PearBlockItemIds.COPPER_LAMPEAR.item());
+        tag(PearItemTags.EATABLE_ON_DISH).add(PearBlockItemIds.LAMPEAR.item()).add(PearBlockItemIds.COPPER_LAMPEAR.item());
     }
 }
