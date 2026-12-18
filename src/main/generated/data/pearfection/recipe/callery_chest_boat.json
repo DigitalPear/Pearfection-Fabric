@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "chest_boat",
+  "ingredients": [
+    "minecraft:chest",
+    "pearfection:callery_boat"
+  ],
+  "result": {
+    "id": "pearfection:callery_chest_boat"
+  }
+}

@@ -15,8 +15,8 @@ import net.minecraft.world.item.Items;
 import java.util.function.Supplier;
 
 public class PearEntityTypes {
-    public static final EntityType<Boat> CALLERY_BOAT = register(PearEntityTypeIds.CALLERY_BOAT, EntityType.Builder.of(boatFactory(() -> Items.ACACIA_BOAT), MobCategory.MISC).noLootTable().sized(1.375F, 0.5625F).eyeHeight(0.5625F).clientTrackingRange(10));
-    public static final EntityType<ChestBoat> CALLERY_CHEST_BOAT = register(PearEntityTypeIds.CALLERY_CHEST_BOAT, EntityType.Builder.of(chestBoatFactory(() -> Items.ACACIA_CHEST_BOAT), MobCategory.MISC).noLootTable().sized(1.375F, 0.5625F).eyeHeight(0.5625F).clientTrackingRange(10));
+    public static final EntityType<Boat> CALLERY_BOAT = register(PearEntityTypeIds.CALLERY_BOAT, EntityType.Builder.of(boatFactory(() -> PearItems.CALLERY_BOAT), MobCategory.MISC).noLootTable().sized(1.375F, 0.5625F).eyeHeight(0.5625F).clientTrackingRange(10));
+    public static final EntityType<ChestBoat> CALLERY_CHEST_BOAT = register(PearEntityTypeIds.CALLERY_CHEST_BOAT, EntityType.Builder.of(chestBoatFactory(() -> PearItems.CALLERY_CHEST_BOAT), MobCategory.MISC).noLootTable().sized(1.375F, 0.5625F).eyeHeight(0.5625F).clientTrackingRange(10));
 
     private static EntityType.EntityFactory<ChestBoat> chestBoatFactory(final Supplier<Item> dropItem) {
         return (entityType, level) -> new ChestBoat(entityType, level, dropItem);

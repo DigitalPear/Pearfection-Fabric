@@ -3,18 +3,13 @@ package net.digitalpear.pearfection.init;
 import net.digitalpear.pearfection.Pearfection;
 import net.digitalpear.pearfection.common.features.EnormousLampearFeature;
 import net.digitalpear.pearfection.common.features.HugeLampearFeature;
-import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.random.WeightedList;
 import net.minecraft.util.valueproviders.UniformInt;
-import net.minecraft.world.level.block.LanternBlock;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 
 
 public class PearFeatures {

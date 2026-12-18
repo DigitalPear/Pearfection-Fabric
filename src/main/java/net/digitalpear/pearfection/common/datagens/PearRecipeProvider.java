@@ -39,6 +39,8 @@ public class PearRecipeProvider extends FabricRecipeProvider {
                 generateRecipes(PearBlockFamilies.CALLERY_PLANKS, FeatureFlags.VANILLA_SET);
 
                 planksFromLogs(PearBlocks.CALLERY_PLANKS, PearBlockItemTags.CALLERY_STEMS.item(), 4);
+                woodenBoat(PearItems.CALLERY_BOAT, PearBlocks.CALLERY_PLANKS);
+                chestBoat(PearItems.CALLERY_CHEST_BOAT, PearItems.CALLERY_BOAT);
 
                 shapeless(RecipeCategory.MISC, Items.STICK, 2)
                         .requires(PearBlocks.CALLERY_TWIG)

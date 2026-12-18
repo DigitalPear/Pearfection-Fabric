@@ -17,32 +17,31 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
 
 public class CalleryVineBlock extends DoublePlantBlock implements BonemealableBlock {
-    public ResourceKey<Feature> hugePear;
-    public ResourceKey<Feature> enormousPear;
+    public ResourceKey<Feature> hugeFeature;
+    public @Nullable ResourceKey<Feature> enormousFeature;
 
     protected static final VoxelShape TOP = Block.column(14, 0, 12);
     protected static final VoxelShape BOTTOM = Block.column(14, 0, 16);
 
-    public CalleryVineBlock(ResourceKey<Feature> hugePear, ResourceKey<Feature> enormousPear, BlockBehaviour.Properties settings) {
+    public CalleryVineBlock(ResourceKey<Feature> hugeFeature, @Nullable ResourceKey<Feature> enormousFeature, BlockBehaviour.Properties settings) {
         super(settings);
-        this.hugePear = hugePear;
-        this.enormousPear = enormousPear;
+        this.hugeFeature = hugeFeature;
+        this.enormousFeature = enormousFeature;
     }
-    public CalleryVineBlock(ResourceKey<Feature> hugePear, Properties settings) {
+    public CalleryVineBlock(@Nullable ResourceKey<Feature> hugeFeature, Properties settings) {
         super(settings);
-        this.hugePear = hugePear;
-        this.enormousPear = hugePear;
+        this.hugeFeature = hugeFeature;
+        this.enormousFeature = hugeFeature;
     }
     public CalleryVineBlock(Properties settings) {
         super(settings);
-        this.hugePear = PearFeatures.HUGE_LAMPEAR;
-        this.enormousPear = PearFeatures.ENORMOUS_LAMPEAR;
+        this.hugeFeature = PearFeatures.HUGE_LAMPEAR;
+        this.enormousFeature = PearFeatures.ENORMOUS_LAMPEAR;
     }
 
     @Override
@@ -81,26 +80,27 @@ public class CalleryVineBlock extends DoublePlantBlock implements BonemealableBl
             return;
         }
         BlockState dirt = level.getBlockState(state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below(2) : pos.below());
-        boolean hasSpaceForEnormous = true;
 
         BlockPos startingPos = state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below() : pos;
         level.setBlock(startingPos, Blocks.AIR.defaultBlockState(), 1);
         level.setBlock(startingPos.above(), Blocks.AIR.defaultBlockState(), 1);
 
-        for (BlockPos pos1 : BlockPos.betweenClosed(pos, pos.offset(1, 10, 1))) {
-            if ((level.getBlockState(pos1).is(PearBlockTags.HUGE_PEAR_CANNOT_REPLACE) || level.getBlockState(pos1).getBlock().defaultDestroyTime() >= 1.5 || !level.getFluidState(pos1).is(Fluids.EMPTY))){
-                hasSpaceForEnormous = false;
-                break;
+        if (enormousFeature != null && dirt.is(PearBlockTags.ENORMOUS_PEAR_GROWABLE_ON)){
+            boolean hasSpaceForEnormous = true;
+            for (BlockPos pos1 : BlockPos.betweenClosed(pos, pos.offset(1, 10, 1))) {
+                if ((level.getBlockState(pos1).is(PearBlockTags.HUGE_PEAR_CANNOT_REPLACE) || level.getBlockState(pos1).getBlock().defaultDestroyTime() >= 1.5 || !level.getFluidState(pos1).is(Fluids.EMPTY))){
+                    hasSpaceForEnormous = false;
+                    break;
+                }
+            }
+            if (hasSpaceForEnormous){
+                generateFeature(enormousFeature, level, startingPos, random);
+                return;
             }
         }
-        if (hasSpaceForEnormous && dirt.is(PearBlockTags.ENORMOUS_PEAR_GROWABLE_ON)){
-            generateIt(enormousPear, level, startingPos, random);
-        }
-        else{
-            generateIt(hugePear, level, startingPos, random);
-        }
+        generateFeature(hugeFeature, level, startingPos, random);
     }
-    public void generateIt(final ResourceKey<Feature> featureResourceKey,final ServerLevel level, final BlockPos startingPos, final RandomSource random) {
+    public void generateFeature(final ResourceKey<Feature> featureResourceKey, final ServerLevel level, final BlockPos startingPos, final RandomSource random) {
         level.registryAccess().lookup(Registries.FEATURE).flatMap((registry) ->
                 registry.get(featureResourceKey)).ifPresent((reference) ->
                 reference.value().place(level, level.getChunkSource().getGenerator(), random, startingPos));

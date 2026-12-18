@@ -6,11 +6,13 @@ import net.digitalpear.pearfection.init.data.PearFoods;
 import net.digitalpear.pearfection.init.data.PearWoodTypes;
 import net.digitalpear.pearfection.init.ids.PearBlockIds;
 import net.digitalpear.pearfection.init.ids.PearBlockItemIds;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType;
 import net.minecraft.core.Direction;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.*;
@@ -82,8 +84,8 @@ public class PearBlocks {
     public static final Block STRIPPED_CALLERY_STEM = createBlockWithItem(PearBlockItemIds.STRIPPED_CALLERY_STEM, RotatedPillarBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_LOG).mapColor(calleryColor));
     public static final Block STRIPPED_CALLERY_WOOD = createBlockWithItem(PearBlockItemIds.STRIPPED_CALLERY_WOOD, RotatedPillarBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_LOG).mapColor(calleryColor));
 
-    public static final Block CALLERY_LEAVES = createBlockWithItem(PearBlockItemIds.CALLERY_LEAVES, properties -> new CalleryLeavesBlock(0.05f, PearParticleTypes.CALLERY_LEAF, Optional.empty(), properties), BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_LEAVES).mapColor(MapColor.COLOR_GREEN), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
-    public static final Block FLOWERING_CALLERY_LEAVES = createBlockWithItem(PearBlockItemIds.FLOWERING_CALLERY_LEAVES, properties -> new CalleryLeavesBlock(0.07f, PearParticleTypes.CALLERY_FLOWER, Optional.empty(), properties), BlockBehaviour.Properties.ofFullCopy(CALLERY_LEAVES).mapColor(MapColor.COLOR_LIGHT_GREEN), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static final Block CALLERY_LEAVES = createBlockWithItem(PearBlockItemIds.CALLERY_LEAVES, properties -> new CalleryLeavesBlock(0.02f, PearParticleTypes.CALLERY_LEAF, Optional.empty(), properties), BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_LEAVES).mapColor(MapColor.COLOR_GREEN), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static final Block FLOWERING_CALLERY_LEAVES = createBlockWithItem(PearBlockItemIds.FLOWERING_CALLERY_LEAVES, properties -> new CalleryLeavesBlock(0.04f, PearParticleTypes.CALLERY_FLOWER, Optional.empty(), properties), BlockBehaviour.Properties.ofFullCopy(CALLERY_LEAVES).mapColor(MapColor.COLOR_LIGHT_GREEN), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
 
     public static final Block CALLERY_PLANKS = createBlockWithItem(PearBlockItemIds.CALLERY_PLANKS, BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_PLANKS).mapColor(calleryColor));
     public static final Block CALLERY_STAIRS = Blocks.registerStair(PearBlockItemIds.CALLERY_STAIRS, CALLERY_PLANKS);
@@ -113,5 +115,7 @@ public class PearBlocks {
         FabricBlockEntityType hangingSignType = BlockEntityTypes.HANGING_SIGN;
         hangingSignType.addValidBlock(CALLERY_HANGING_SIGN);
         hangingSignType.addValidBlock(CALLERY_HANGING_WALL_SIGN);
+
+
     }
 }
