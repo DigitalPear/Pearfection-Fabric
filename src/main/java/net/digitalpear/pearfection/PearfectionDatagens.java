@@ -18,6 +18,8 @@ public class PearfectionDatagens implements DataGeneratorEntrypoint {
     public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
         fabricDataGenerator.createPack().addProvider(PearfectionModelProvider::new);
         fabricDataGenerator.createPack().addProvider(PearfectionLanguageProvider::new);
+        fabricDataGenerator.createPack().addProvider((output, registriesFuture) -> new PearEquipmentAssetProvider(output));
+
         fabricDataGenerator.createPack().addProvider(PearfectionBlockLoot::new);
         fabricDataGenerator.createPack().addProvider(PearRecipeProvider::new);
 

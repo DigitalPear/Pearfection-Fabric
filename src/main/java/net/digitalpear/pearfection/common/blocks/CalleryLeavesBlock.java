@@ -28,12 +28,12 @@ public class CalleryLeavesBlock extends UntintedParticleLeavesBlock implements B
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
-        return true;
+        return level.getBlockState(pos.below()).isAir();
     }
 
     @Override
     public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
-        return level.getBlockState(pos.below()).isAir();
+        return true;
     }
 
     @Override

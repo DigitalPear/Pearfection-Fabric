@@ -68,7 +68,7 @@ public class PearfectionModelProvider extends FabricModelProvider {
         Identifier outsideTexture = ModelLocationUtils.getModelLocation(block);
         Identifier insideTexture = ModelLocationUtils.getModelLocation(block, "_inside");
         MultiVariant skin = BlockModelGenerators.plainVariant(ModelTemplates.SINGLE_FACE.create(outsideTexture, TextureMapping.defaultTexture(block), blockStateModelGenerator.modelOutput));
-        MultiVariant skinless = BlockModelGenerators.plainVariant(ModelTemplates.SINGLE_FACE.create(insideTexture, TextureMapping.defaultTexture(block), blockStateModelGenerator.modelOutput));
+        MultiVariant skinless = BlockModelGenerators.plainVariant(ModelTemplates.SINGLE_FACE.create(insideTexture, TextureMapping.defaultTexture(new Material(insideTexture)), blockStateModelGenerator.modelOutput));
         blockStateModelGenerator.blockStateOutput.accept(MultiPartGenerator.multiPart(block)
                 .with(BlockModelGenerators.condition().term(BlockStateProperties.NORTH, true), skin)
                 .with(BlockModelGenerators.condition().term(BlockStateProperties.EAST, true), skin.with(BlockModelGenerators.Y_ROT_90).with(UV_LOCK))

@@ -1,16 +1,25 @@
 package net.digitalpear.pearfection.init;
 
 import net.digitalpear.pearfection.init.data.PearConsumables;
+import net.digitalpear.pearfection.init.data.PearEquipmentAssets;
 import net.digitalpear.pearfection.init.data.PearFoods;
 import net.digitalpear.pearfection.init.ids.PearBlockItemIds;
 import net.digitalpear.pearfection.init.ids.PearItemIds;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.Equippable;
+import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.function.Function;
@@ -59,7 +68,7 @@ public class PearItems {
             output.insertBefore(Items.PALE_OAK_LEAVES, PearBlocks.CALLERY_LEAVES, PearBlocks.FLOWERING_CALLERY_LEAVES);
             output.insertBefore(Items.PALE_OAK_LOG, PearBlocks.CALLERY_STEM);
             output.insertBefore(Items.GLOW_BERRIES, PearBlocks.LAMPEAR);
-            output.insertBefore(Items.MUSHROOM_STEM, PearBlocks.LAMPEAR_FLESH);
+            output.insertBefore(Items.BROWN_MUSHROOM_BLOCK, PearBlocks.LAMPEAR_FLESH);
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(output -> {
             output.insertBefore(Items.LANTERN, PearBlocks.LAMPEAR, PearBlocks.COPPER_LAMPEAR);
@@ -73,5 +82,26 @@ public class PearItems {
             output.insertBefore(Items.SWEET_BERRIES, PearBlocks.LAMPEAR, PearBlocks.COPPER_LAMPEAR);
             output.insertBefore(Items.PUMPKIN_PIE, PEAR_TART);
         });
+
+        DefaultItemComponentEvents.MODIFY.register(event -> {
+            ColorCollection.zipApply(ColorCollection.VALUES, Items.DYED_BUNDLE, (dye, bundle) -> {
+                event.modify(bundle, builder -> {
+                    builder.set(DataComponents.EQUIPPABLE, createPouch(PearEquipmentAssets.DYED_POUCH.get(dye)));
+                });
+            });
+            event.modify(Items.BUNDLE, builder -> {
+                builder.set(DataComponents.EQUIPPABLE, createPouch(PearEquipmentAssets.POUCH));
+            });
+        });
+    }
+    private static Equippable createPouch(ResourceKey<EquipmentAsset> asset) {
+        return Equippable.builder(EquipmentSlot.BODY)
+                .setAllowedEntities(EntityTypes.SNIFFER)
+                .setAsset(asset)
+                .setCanBeSheared(true)
+                .setEquipOnInteract(true)
+                .setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER)
+                .setShearingSound(SoundEvents.SHEARS_SNIP)
+                .build();
     }
 }

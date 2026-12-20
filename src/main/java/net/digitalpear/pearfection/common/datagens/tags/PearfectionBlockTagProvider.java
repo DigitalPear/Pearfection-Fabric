@@ -36,15 +36,15 @@ public class PearfectionBlockTagProvider extends FabricTagsProvider.BlockTagsPro
 
         tag(BlockTags.LOGS).addTag(PearBlockItemTags.CALLERY_STEMS.block());
         tag(BlockTags.PLANKS).add(PearBlockItemIds.CALLERY_PLANKS.block());
-        tag(BlockTags.WOODEN_STAIRS).add(PearBlockItemIds.CALLERY_PLANKS.block());
-        tag(BlockTags.WOODEN_SLABS).add(PearBlockItemIds.CALLERY_PLANKS.block());
-        tag(BlockTags.WOODEN_FENCES).add(PearBlockItemIds.CALLERY_PLANKS.block());
-        tag(BlockTags.FENCE_GATES).add(PearBlockItemIds.CALLERY_PLANKS.block());
-        tag(BlockTags.WOODEN_DOORS).add(PearBlockItemIds.CALLERY_PLANKS.block());
-        tag(BlockTags.WOODEN_TRAPDOORS).add(PearBlockItemIds.CALLERY_PLANKS.block());
+        tag(BlockTags.WOODEN_STAIRS).add(PearBlockItemIds.CALLERY_STAIRS.block());
+        tag(BlockTags.WOODEN_SLABS).add(PearBlockItemIds.CALLERY_SLAB.block());
+        tag(BlockTags.WOODEN_FENCES).add(PearBlockItemIds.CALLERY_FENCE.block());
+        tag(BlockTags.FENCE_GATES).add(PearBlockItemIds.CALLERY_FENCE_GATE.block());
+        tag(BlockTags.WOODEN_DOORS).add(PearBlockItemIds.CALLERY_DOOR.block());
+        tag(BlockTags.WOODEN_TRAPDOORS).add(PearBlockItemIds.CALLERY_TRAPDOOR.block());
         tag(BlockTags.LEAVES).add(PearBlockItemIds.CALLERY_LEAVES.block()).add(PearBlockItemIds.FLOWERING_CALLERY_LEAVES.block());
-        tag(BlockTags.WOODEN_PRESSURE_PLATES).add(PearBlockItemIds.CALLERY_PLANKS.block());
-        tag(BlockTags.BUTTONS).add(PearBlockItemIds.CALLERY_PLANKS.block());
+        tag(BlockTags.WOODEN_PRESSURE_PLATES).add(PearBlockItemIds.CALLERY_PRESSURE_PLATE.block());
+        tag(BlockTags.WOODEN_BUTTONS).add(PearBlockItemIds.CALLERY_BUTTON.block());
         tag(BlockTags.WALL_SIGNS).add(PearBlockIds.CALLERY_WALL_SIGN);
         tag(BlockTags.STANDING_SIGNS).add(PearBlockItemIds.CALLERY_SIGN.block());
         tag(BlockTags.CEILING_HANGING_SIGNS).add(PearBlockItemIds.CALLERY_HANGING_SIGN.block());

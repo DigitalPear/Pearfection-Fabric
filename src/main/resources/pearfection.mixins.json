@@ -4,8 +4,11 @@
   "package": "net.digitalpear.pearfection.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "SnifferMixin"
   ],
   "client": [
+    "LayerTypeExtension",
+    "SnifferRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
